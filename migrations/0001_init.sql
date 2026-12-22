@@ -1,0 +1,11 @@
+CREATE TABLE IF NOT EXISTS sessions(id TEXT PRIMARY KEY,user_id TEXT,expires_at INTEGER);
+CREATE TABLE IF NOT EXISTS users(id TEXT PRIMARY KEY,email TEXT,google_sub TEXT UNIQUE,created_at INTEGER);
+CREATE TABLE IF NOT EXISTS orders(id TEXT PRIMARY KEY,user_id TEXT,tier TEXT,period TEXT,status TEXT,provider_token TEXT,updated_at INTEGER,amount TEXT,currency TEXT,mode TEXT,customer_email TEXT);
+CREATE TABLE IF NOT EXISTS plans(user_id TEXT PRIMARY KEY,tier TEXT,saved_reports_used INTEGER,renews_at INTEGER);
+CREATE TABLE IF NOT EXISTS chapter_reports(id TEXT PRIMARY KEY,user_id TEXT,title TEXT,lines_text TEXT,video_seconds INTEGER,created_at INTEGER);
+CREATE INDEX IF NOT EXISTS idx_reports_user ON chapter_reports(user_id,created_at DESC);
+CREATE TABLE IF NOT EXISTS shipsite_contact_messages(id TEXT PRIMARY KEY,name TEXT,email TEXT,message TEXT,created_at INTEGER);
+CREATE TABLE IF NOT EXISTS shipsite_sessions(id TEXT PRIMARY KEY,token_hash TEXT UNIQUE,user_sub TEXT,user_email TEXT,expires_at TEXT);
+CREATE TABLE IF NOT EXISTS shipsite_oauth_states(state TEXT PRIMARY KEY,next TEXT,expires_at INTEGER);
+CREATE TABLE IF NOT EXISTS shipsite_webhook_events(event_id TEXT PRIMARY KEY,created_at INTEGER);
+CREATE TABLE IF NOT EXISTS shipsite_rate_limits(key TEXT PRIMARY KEY,count INTEGER,reset_at INTEGER);

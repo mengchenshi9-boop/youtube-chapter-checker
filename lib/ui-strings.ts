@@ -10,24 +10,93 @@
 // `uiStringsFor(language)` to its "use client" tool as a prop; the tool
 // renders `t.someKey`. This module imports nothing, so a client component
 // that does import it ships only these strings, never lib/site-config.json.
-// A new language is then a data change: add its entry below and its pages
-// under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
+  // chrome
+  menuLabel: "Menu",
+  // chapter checker: inputs
+  toolLabel: "YouTube chapter checker",
+  skipLink: "Skip to the tool",
+  linesLabel: "Paste your chapter lines",
+  linesPlaceholder: "00:00 Intro\n00:45 Gear\n2:10 Questions",
+  durationLabel: "Video length in seconds (optional)",
+  durationPlaceholder: "600",
+  checkButton: "Check these lines",
+  checkNotReady: "Paste your chapter lines first",
+  clearButton: "Clear",
+  chooseFile: "Load a text file",
+  moreOptions: "More options: video length",
+  durationHint: "With the length, lines that run past the end of the video are flagged.",
+  checkInvalidDuration: "Fix the video length first",
+  fileUnreadable: "That file could not be read. Paste its text instead.",
+  exampleButton: "Try an example",
+  privacyNote: "Runs in your browser. Nothing you paste is sent anywhere.",
+  // verdicts (the phrases the checker reports)
+  reasonNotZero: "not 00:00",
+  reasonOrder: "Out of order",
+  reasonShort: "less than 10 seconds",
+  reasonUnreadable: "cannot read this line as a time and a title",
+  reasonBeyond: "beyond the video length",
+  reasonNoTitle: "no title after the time",
+  fewMessage: "At least three timestamps with titles are needed before YouTube shows chapters.",
+  linesPass: "{pass} of {total} lines pass",
+  verdictPass: "Pass",
+  verdictFix: "Fix",
+  // result
+  resultLabel: "Checked lines",
+  barLabel: "Chapter lengths, in order. Red segments are lines that fail.",
+  correctedTitle: "Corrected list",
+  correctedNote: "The list as YouTube will read it. Lines that step backwards or run past the video are left out.",
+  copyButton: "Copy corrected list",
+  copied: "Copied",
+  durationInvalid: "Enter the video length in whole seconds, or leave it empty.",
+  faqTitle: "Questions",
+  checkAgain: "Check your chapter lines now",
+  skipToContent: "Skip to content",
+  contactRetention: "Messages are kept for 12 months so they can be answered.",
+  checkedOn: "Checked on",
+  // pricing
+  billingMonth: "Monthly",
+  billingYear: "Yearly",
+  billingLabel: "Billing",
+  perMonth: "/mo",
+  freeAction: "Use the free checker",
+  freeFeature1: "Check one video's chapter lines at a time, no sign-in",
+  freeFeature2: "See every error and get the corrected, ready-to-paste chapters",
+  proFeature1: "Check 10 videos in one paste, on any device",
+  proFeature2: "Keep your last 30 checked videos and come back to them",
+  proFeature3: "Export a report of what was wrong in each video",
+  studioFeature1: "Check 40 videos in one paste",
+  studioFeature2: "Keep 200 checked videos with search",
+  studioFeature3: "Export client-ready reports (CSV and PDF)",
+  studioFeature4: "Priority email support",
+  proIntroTerms: "$1 for your first month for new customers, then $9/mo",
+  proTerms: "$9 a month. Cancel any time.",
+  buyPro: "Start Pro for $1",
+  proYearlyTerms: "$79 a year ($6.58 a month, save 27%), then $79 a year",
+  buyProYearly: "Start Pro yearly",
+  studioTerms: "$19 a month. Cancel any time.",
+  buyStudio: "Start Studio",
+  studioYearlyTerms: "$169 a year ($14.08 a month, save 26%), then $169 a year",
+  buyStudioYearly: "Start Studio yearly",
+  // contact
+  contactName: "Name",
+  contactEmail: "Email for the reply",
+  contactMessage: "Message",
+  contactSend: "Send message",
+  contactSending: "Sending…",
+  contactSent: "Your message was stored. You will get a reply at the email address you gave.",
+  contactMissing: "Add your email address and a message.",
+  contactInvalid: "Check the email address and the length of your message (up to 4,000 characters).",
+  contactRateLimited: "Too many messages in an hour. Please try again later.",
+  contactFailed: "Your message was not stored. Check your connection and send it again.",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
 export type UiStrings = Record<UiStringKey, string>;
 
-/** Each secondary language, keyed by its locale code ("es", "pt"). Written
- * for that market, not translated word for word: its examples, units and
- * genres are the ones its visitors know. A key left out shows the primary
- * text, which QA reports on that locale's pages. */
+/** Each secondary language, keyed by its locale code ("es", "pt"). */
 const translations: Record<string, Partial<UiStrings>> = {
 };
 

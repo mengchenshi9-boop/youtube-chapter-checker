@@ -2,7 +2,7 @@
   "title": "YouTube Chapter Checker Pricing: Pro and Studio Plans",
   "description": "Pro and Studio plans for creators who check YouTube chapters in batches and keep their reports. Start Pro for $1 in your first month, monthly or yearly billing.",
   "h1": "Plans for channels that publish regularly",
-  "heroText": "These plans are for creators and agencies that want a chapter list written and checked for several videos without typing each timestamp by hand. Every plan is billed monthly or yearly.",
+  "heroText": "These plans are for creators and agencies that want chapter lists checked for several videos without typing each timestamp by hand. Every plan is billed monthly or yearly.",
   "ctas": [
     {
       "label": "Start Pro for $1",
@@ -77,6 +77,7 @@
       "table": {
         "caption": "Plan limits",
         "columns": [
+          "",
           "Free",
           "Pro",
           "Studio"
@@ -85,32 +86,42 @@
           {
             "cells": [
               "Videos per batch",
-              "Not included",
-              "10"
+              "1",
+              "10",
+              "40"
             ]
           },
           {
             "cells": [
               "Saved reports",
-              "Not included",
-              "30"
+              "None",
+              "30",
+              "200"
+            ]
+          },
+          {
+            "cells": [
+              "Billing",
+              "No account needed",
+              "Monthly or yearly",
+              "Monthly or yearly"
             ]
           },
           {
             "cells": [
               "Suits",
               "Someone checking one video now and then",
-              "A creator with a steady upload schedule"
+              "A creator with a steady upload schedule",
+              "An agency or channel publishing daily"
             ]
           }
-        ],
-        "lastCheckedAt": "2026-12-22"
+        ]
       }
     },
     {
       "id": "trust",
       "title": "Payment",
-      "body": "Payments are handled by Stripe and each plan renews until you cancel it."
+      "body": "Payments are handled by PayPal and each plan renews until you cancel it."
     }
   ],
   "faq": [

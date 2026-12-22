@@ -17,10 +17,11 @@ enabled = true
 
 [version_metadata]
 binding = "CF_VERSION_METADATA"
-
+inheritable_secrets = ["INDEXNOW_KEY", "PAYMENT_CLIENT_ID", "PAYMENT_CLIENT_SECRET", "GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET"]
 [vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-767525ca-13b-youtube-chapter.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_767525ca-13b"
 
 [env.preview]
 name = "youtube-chapter-checker-preview"
@@ -41,6 +42,7 @@ binding = "CF_VERSION_METADATA"
 [env.preview.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-767525ca-13b-youtube-chapter.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
+SHIPSITE_PROJECT_ID = "prj_767525ca-13b"
 
 [env.production]
 name = "youtube-chapter-checker"
@@ -61,3 +63,4 @@ binding = "CF_VERSION_METADATA"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-767525ca-13b-youtube-chapter.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_767525ca-13b"
