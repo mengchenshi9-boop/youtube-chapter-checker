@@ -14,10 +14,10 @@ const EXAMPLE = "00:00 Intro\n00:45 Gear\n00:52 The first question\n2:10 Questio
 
 /** The checker: one bounded frame; the chapter list goes in, the verdicts land right under the button. */
 export default function ChapterChecker({ t, id = "chapter-tool" }: Props) {
-  const [lines, setLines] = useState(START_LINES);
+  const [lines, setLines] = useState("");
   const [durationText, setDurationText] = useState("");
   const [run, setRun] = useState(0);
-  const [copied, setCopied] = useState(false);
+  const [copied, setCopied] = useState<"idle" | "ok" | "error">("idle");
   const [fileError, setFileError] = useState("");
   const box = useRef<HTMLTextAreaElement>(null);
   const resultRef = useRef<HTMLDivElement>(null);
@@ -51,7 +51,7 @@ export default function ChapterChecker({ t, id = "chapter-tool" }: Props) {
       else box.current?.focus();
       return;
     }
-    setCopied(false);
+    setCopied("idle");
     setRun((n) => n + 1);
     requestAnimationFrame(() => resultRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" }));
   }
@@ -59,10 +59,25 @@ export default function ChapterChecker({ t, id = "chapter-tool" }: Props) {
   async function copy() {
     if (!result) return;
     try {
-      await navigator.clipboard.writeText(result.corrected.join("\n"));
-      setCopied(true);
+      const text = result.corrected.join("\n");
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        // Clipboard API refused (permissions, an embedded browser): fall back to a selected textarea.
+        const area = document.createElement("textarea");
+        area.value = text;
+        area.setAttribute("readonly", "");
+        area.className = "cc-copy-fallback";
+        document.body.appendChild(area);
+        area.select();
+        const ok = document.execCommand("copy");
+        area.remove();
+        if (!ok) throw new Error("copy refused");
+      }
+      setCopied("ok");
+      window.setTimeout(() => setCopied("idle"), 2500);
     } catch {
-      setCopied(false);
+      setCopied("error");
     }
   }
 
@@ -106,7 +121,7 @@ export default function ChapterChecker({ t, id = "chapter-tool" }: Props) {
             }}
           />
         </label>
-        <button type="button" className="cc-quiet" onClick={() => changeLines(EXAMPLE)}>{t.exampleButton}</button>
+        <button type="button" className="cc-quiet" data-shipsite-example data-demo-sample onClick={() => changeLines(EXAMPLE)}>{t.exampleButton}</button>
         <button type="button" className="cc-quiet" onClick={() => { setLines(""); setDurationText(""); setRun(0); setFileError(""); }}>{t.clearButton}</button>
         {fileError ? <span className="cc-error" role="alert">{fileError}</span> : null}
       </div>
@@ -173,7 +188,7 @@ export default function ChapterChecker({ t, id = "chapter-tool" }: Props) {
               <h3 className="cc-sub">{t.correctedTitle}</h3>
               <pre className="cc-fixed">{result.corrected.join("\n")}</pre>
               <p className="ss-hint">{t.correctedNote}</p>
-              <button type="button" className="ss-secondary" data-copy-result onClick={copy}>{copied ? t.copied : t.copyButton}</button>
+              <button type="button" className="ss-secondary" data-copy-result onClick={copy}>{copied === "ok" ? t.copied : copied === "error" ? t.copyFailed : t.copyButton}</button>
             </div>
           ) : null}
         </div>

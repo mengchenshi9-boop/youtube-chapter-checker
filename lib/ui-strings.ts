@@ -50,6 +50,7 @@ const primary = {
   correctedNote: "The list as YouTube will read it. Lines that step backwards or run past the video are left out.",
   copyButton: "Copy corrected list",
   copied: "Copied",
+  copyFailed: "Copy failed. Select the text and copy it by hand.",
   durationInvalid: "Enter the video length in whole seconds, or leave it empty.",
   faqTitle: "Questions",
   checkAgain: "Check your chapter lines now",
@@ -91,7 +92,7 @@ const primary = {
   contactMissing: "Add your email address and a message.",
   contactInvalid: "Check the email address and the length of your message (up to 4,000 characters).",
   contactRateLimited: "Too many messages in an hour. Please try again later.",
-  contactFailed: "Your message was not stored. Check your connection and send it again.",
+  contactFailed: "Your message was not stored. Please try again later.",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
