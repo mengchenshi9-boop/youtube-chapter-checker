@@ -197,6 +197,9 @@ export async function handleApi(request, env) {
   return out;
 }
 
+const hasSessionCookie = (request) => new RegExp("(?:^|;\\s*)" + SESSION_COOKIE + "=").test(request.headers.get("cookie") || "");
+const FREE_PLAN = { tier: "free", period: null, renews_at: null };
+
 async function route(request, env, url, path, method) {
   const needsDb = (fn) => async () => {
     if (!env.DB) return err(503, "database_missing");
@@ -241,7 +244,10 @@ async function route(request, env, url, path, method) {
       const cookie = await ensureSession(env, request, userId);
       return new Response(null, { status: 302, headers: { Location: safeNext(row.next), "Set-Cookie": cookie, "Cache-Control": "no-store" } });
     }
-    case "/api/auth/me": return needsDb(async () => {
+    case "/api/auth/me":
+      // No session cookie: there is nobody to look up, with or without a database.
+      if (!hasSessionCookie(request)) return json({ user: null });
+      return needsDb(async () => {
       const s = await session(env, request);
       if (!s?.userId) return json({ user: null, plan: planFor(env, null) });
       return json({ user: { email: s.email }, plan: await planFor(env, s.userId) });
@@ -343,6 +349,7 @@ async function route(request, env, url, path, method) {
     }
     case "/api/pay/plan": {
       if (method !== "GET") return err(405, "method_not_allowed");
+      if (!hasSessionCookie(request)) return json({ plan: { ...FREE_PLAN, name: TIERS[FREE_PLAN.tier].name, signed_in: false } });
       return needsDb(async () => {
         const s = await session(env, request);
         const plan = await planFor(env, s?.userId);
