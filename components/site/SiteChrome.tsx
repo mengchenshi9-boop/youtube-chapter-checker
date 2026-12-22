@@ -6,7 +6,6 @@ import { Brand, Footer, Header } from "../Layout";
 import { uiStringsFor } from "../../lib/ui-strings";
 
 import { usePathname } from "next/navigation";
-import { AccountArea } from "../AccountArea";
 
 type ChromeProps = { config: SiteConfig; route?: Route; language?: string; currentPath?: string };
 
@@ -33,7 +32,6 @@ export function SiteHeader({ config, route, language, currentPath }: ChromeProps
         />
       }
       links={links}
-      actions={<AccountArea />}
     />
   );
 }
