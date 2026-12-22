@@ -28,7 +28,7 @@ const r6 = run("00:00 A\n00:30 B");
 m("two lines is too few", r6.state === "error", r6.state, "state", "expected error");
 
 const r7 = run("hello there\nno times here\nstill none");
-m("text with no timestamps is an error", r7.state === "error" && r7.verdicts.every((v) => v.reasons.includes("unreadable")), r7.state, "state", "expected error");
+m("text with no timestamps finishes with a message", r7.state === "result" && r7.verdicts.length > 0 && r7.verdicts.every((v) => v.reasons.includes("unreadable")), r7.state, "state", "expected result, every line unreadable, no throw");
 
 // One timestamp format round-trips: 3725 s -> 1:02:05 and back.
 const t = formatTimestamp(3725);
