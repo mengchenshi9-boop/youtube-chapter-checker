@@ -85,7 +85,7 @@ export function parseLines(text: string): ParsedLine[] {
 const allPass = (count: number, total: number) => `${count} of ${total} lines pass`;
 
 export function checkChapters(input: CheckInput, words: {
-  notZero: string; order: string; short: string; unreadable: string; beyond: string; noTitle: string; few: string;
+  notZero: string; order: string; short: string; unreadable: string; beyond: string; noTitle: string; few: string; none: string;
 }): CheckResult {
   const parsed = parseLines(input.lines ?? "");
   const duration = input.duration && input.duration > 0 ? input.duration : null;
@@ -143,6 +143,10 @@ export function checkChapters(input: CheckInput, words: {
     segments.push({ seconds: Math.max(0, end - start), ok: v.ok });
   });
 
+  if (readable === 0) {
+    // prose with no chapter lines is a finding, not a tool failure: the check ran on every line
+    return { state: "result", summary: allPass(pass, total), message: words.none, verdicts, corrected, segments };
+  }
   if (readable < MIN_CHAPTERS) {
     return { state: "error", summary: allPass(pass, total), message: words.few, verdicts, corrected, segments };
   }

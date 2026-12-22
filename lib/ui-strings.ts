@@ -40,6 +40,7 @@ const primary = {
   reasonBeyond: "beyond the video length",
   reasonNoTitle: "no title after the time",
   fewMessage: "At least three timestamps with titles are needed before YouTube shows chapters.",
+  noneMessage: "None of these lines reads as a time and a title, so there is no chapter list to check yet. Paste the list as one line per chapter, like 00:00 Intro.",
   linesPass: "{pass} of {total} lines pass",
   verdictPass: "Pass",
   verdictFix: "Fix",
