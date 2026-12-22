@@ -125,3 +125,10 @@ body, button, input, textarea, select { font-family: var(--font-body); }
 .cc-prose ul, .cc-prose ol { padding-left: 1.4em; margin: 12px 0 0; }
 .cc-prose li { margin-top: 8px; }
 main, .ss-container, .ss-head, section, article, .ss-tool { min-width: 0; }
+
+/* Skip link: off the canvas until it takes focus. */
+a.ss-skip { position: absolute; left: 1.5rem; top: -8rem; z-index: 100; padding: 0.7rem 1.2rem; border-radius: var(--radius, 8px); background: var(--deep, #111); color: #fff; font-weight: 600; transition: top 0.15s; }
+a.ss-skip:focus { top: 1rem; }
+.pricing-soon { display: inline-block; min-height: 44px; padding: 0.6rem 1.2rem; border: 1px solid var(--line, #ccc); border-radius: var(--radius, 8px); font-weight: 600; }
+
+.ss-soon { display:inline-block; min-height:44px; padding:10px 18px; border-radius:var(--radius-md,10px); background:var(--muted); color:var(--ink); font-weight:600; }

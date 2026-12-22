@@ -73,6 +73,7 @@ const primary = {
   studioFeature4: "Priority email support",
   proIntroTerms: "$1 for your first month for new customers, then $9/mo",
   proTerms: "$9 a month. Cancel any time.",
+  planSoon: "Coming soon",
   buyPro: "Start Pro for $1",
   proYearlyTerms: "$79 a year ($6.58 a month, save 27%), then $79 a year",
   buyProYearly: "Start Pro yearly",

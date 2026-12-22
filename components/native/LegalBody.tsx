@@ -24,13 +24,13 @@ export function LegalBody({ route, content, t }: { route: PageProps["route"]; co
               <ol>
                 {(s.steps as unknown[]).map((st) => {
                   const step = st as { title?: string; body?: string } | string;
-                  return <li key={typeof step === "string" ? step : step.title}>{typeof step === "string" ? step : <><strong>{step.title}</strong> {step.body}</>}</li>;
+                  return <li key={typeof step === "string" ? step : step.title}>{typeof step === "string" ? step : <><strong>{step.title}</strong> {renderCopy(step.body ?? "")}</>}</li>;
                 })}
               </ol>
             ) : null}
             {s.items ? (
               <ul>
-                {s.items.map((it) => <li key={it.title}><strong>{it.title}</strong>{it.body ? <> {it.body}</> : null}</li>)}
+                {s.items.map((it) => <li key={it.title}><strong>{it.title}</strong>{it.body ? <> {renderCopy(it.body)}</> : null}</li>)}
               </ul>
             ) : null}
           </section>

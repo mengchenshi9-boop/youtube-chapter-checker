@@ -1,16 +1,22 @@
+"use client";
+
 import type { ReactNode } from "react";
 import type { Route, SiteConfig } from "../../lib/site-config";
 import { Brand, Footer, Header } from "../Layout";
 import { uiStringsFor } from "../../lib/ui-strings";
+
+import { usePathname } from "next/navigation";
 import { AccountArea } from "../AccountArea";
 
-type ChromeProps = { config: SiteConfig; route?: Route; language?: string };
+type ChromeProps = { config: SiteConfig; route?: Route; language?: string; currentPath?: string };
 
 /** The site's own header: the brand on the player ground, the page links grouped close, the account at the right. */
-export function SiteHeader({ config, route, language }: ChromeProps) {
+export function SiteHeader({ config, route, language, currentPath }: ChromeProps) {
+  const pathname = usePathname();
+  const here = currentPath ?? route?.path ?? pathname ?? "/";
   const t = uiStringsFor(language ?? config.language);
   const links: ReactNode[] = config.nav.map((item) => {
-    const current = Boolean(route && (route.path === item.href || (item.href !== "/" && route.path.startsWith(item.href))));
+    const current = item.href === "/" ? here === "/" : here === item.href || here.startsWith(item.href);
     return (
       <a key={item.href} href={item.href} aria-current={current ? "page" : undefined}>{item.label}</a>
     );

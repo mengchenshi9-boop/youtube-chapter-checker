@@ -3,15 +3,6 @@ import { SiteHeader, SiteFooter, type PageProps } from "../site/SiteChrome";
 import { renderCopy } from "@/lib/copy";
 import { uiStringsFor } from "../../lib/ui-strings";
 
-const checkout = (plan: string, offer?: string) => ({
-  href: `/api/pay/checkout?plan=${plan}`,
-  "data-shipsite-checkout": "",
-  "data-product": plan,
-  "data-shipsite-cta": "",
-  "data-shipsite-moment": "page",
-  ...(offer ? { "data-shipsite-offer": offer } : {}),
-});
-
 export default function PricingPage({ route, content, config }: PageProps) {
   const t = uiStringsFor(config.language);
   const cards = content.sections.find((s) => s.id === "plans")?.items ?? [];
@@ -31,16 +22,16 @@ export default function PricingPage({ route, content, config }: PageProps) {
               action={<a className="ss-button-link" href="/">{t.freeAction}</a>} />
             <PlanCard name="Pro" price="$1" period={t.perMonth} featured billing="month" terms={t.proIntroTerms}
               features={[t.proFeature1, t.proFeature2, t.proFeature3]}
-              action={<a className="ss-primary ss-button-link" {...checkout("pro", "intro_price")}>{t.buyPro}</a>} />
+              action={<span className="ss-soon">{t.planSoon}</span>} />
             <PlanCard name="Studio" price="$19" period={t.perMonth} billing="month" terms={t.studioTerms}
               features={[t.studioFeature1, t.studioFeature2, t.proFeature3]}
-              action={<a className="ss-button-link" {...checkout("studio")}>{t.buyStudio}</a>} />
+              action={<span className="ss-soon">{t.planSoon}</span>} />
             <PlanCard name="Pro" price="$6.58" period={t.perMonth} featured billing="year" terms={t.proYearlyTerms}
               features={[t.proFeature1, t.proFeature2, t.proFeature3]}
-              action={<a className="ss-primary ss-button-link" {...checkout("pro-annual")}>{t.buyProYearly}</a>} />
+              action={<span className="ss-soon">{t.planSoon}</span>} />
             <PlanCard name="Studio" price="$14.08" period={t.perMonth} billing="year" terms={t.studioYearlyTerms}
               features={[t.studioFeature1, t.studioFeature2, t.proFeature3]}
-              action={<a className="ss-button-link" {...checkout("studio-annual")}>{t.buyStudioYearly}</a>} />
+              action={<span className="ss-soon">{t.planSoon}</span>} />
           </Plans>
         </Section>
         {compare?.table ? (
