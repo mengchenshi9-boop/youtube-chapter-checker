@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-22T11:43:02.359Z",
+  "assets": {
+    "/images/studio-phone.png": {
+      "path": "/images/studio-phone.png",
+      "width": 1880,
+      "height": 1155,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A hand holds a smartphone displaying a motivational text wallpaper and clock, in front of a blurred desktop video editing timeline on a monitor.",
+      "subjectTags": [
+        "hand",
+        "smartphone",
+        "video-editing",
+        "monitor",
+        "wallpaper",
+        "studio"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 78,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "hero-subject"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-22T11:43:02.359Z",
+      "sourceEtag": "80621cddb02d7a554a2f93c42c3021f9"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-22T11:43:02.359Z"
+  }
+}

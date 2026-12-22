@@ -1,0 +1,60 @@
+{
+  "title": "Contact YouTube Chapter Checker",
+  "description": "Write to the person who runs YouTube Chapter Checker about a result that looks wrong, a missing feature, a plan or billing question, or a privacy request.",
+  "h1": "Contact",
+  "heroText": "Use the form on this page to write to the person who runs YouTube Chapter Checker. Your message goes to that one person, not a support desk, and the reply comes to the email you give in the form.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-to-send",
+      "title": "What to include",
+      "body": "A message with the right details can be answered in one reply. Match what you write to the kind of message it is.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Paste the chapter list or video link you checked, say what the checker reported, and what you expected instead."
+        },
+        {
+          "title": "A missing feature",
+          "body": "Describe the job you wanted done and where you looked for it. An example of the output you need helps most."
+        },
+        {
+          "title": "A plan or billing question",
+          "body": "Name the plan, the date of the charge and what went wrong. Never include your card number."
+        },
+        {
+          "title": "A privacy or deletion request",
+          "body": "Give the email you signed in with and what should be deleted or exported."
+        }
+      ]
+    },
+    {
+      "id": "what-to-expect",
+      "title": "What happens next",
+      "body": "Every message is read in full. Questions about the [chapter checker](/) are answered by the person who built it, and billing questions follow the plan's refund terms on the [refund page](/refund/)."
+    },
+    {
+      "id": "outside-our-reach",
+      "title": "What this site cannot help with",
+      "body": "This is an independent site run by its owner, not affiliated with YouTube.",
+      "items": [
+        {
+          "title": "YouTube account access",
+          "body": "A locked channel, a lost password or a hijacked account has to be resolved with YouTube's own sign-in help."
+        },
+        {
+          "title": "A video removed or demonetised",
+          "body": "Only YouTube can review an enforcement decision; a chapter list plays no part in it."
+        },
+        {
+          "title": "Chapters on YouTube's mobile apps",
+          "body": "When a correct list does not appear in the apps, that is YouTube's behavior to explain."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "ContactPage"
+  }
+}

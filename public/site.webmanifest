@@ -1,0 +1,16 @@
+{
+  "name": "YouTube Chapter Checker",
+  "short_name": "YouTube Chapter Checker",
+  "description": "Shipsite generated site for youtube chapter generator",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#163a47",
+  "theme_color": "#163a47",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

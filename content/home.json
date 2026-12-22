@@ -1,0 +1,86 @@
+{
+  "title": "YouTube Chapter Generator & Checker | YouTube Chapter Checker",
+  "description": "Paste the timestamp lines you wrote or got from a youtube chapter generator. See in seconds why your chapters won't show and copy a corrected list. Free, no sign-in.",
+  "h1": "YouTube Chapter Generator Checker",
+  "heroText": "Finished a draft by hand or with a youtube chapter generator? Paste the timestamp lines here. Within seconds each line is marked with what breaks YouTube's rules, and you get a corrected list to copy into your video description. It is free for one video at a time, needs no sign-in and runs in your browser.",
+  "ctas": [
+    {
+      "label": "Check my chapter lines",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See the paid plans",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "about",
+      "title": "What the checker does",
+      "body": "YouTube Chapter Checker is a youtube chapter checker that reads text, never video: it does not watch your upload or write titles for you. It is an independent site run by its owner, not affiliated with YouTube, and the rules it tests are the ones in [YouTube's chapter help page](https://support.google.com/youtube/answer/9884579).",
+      "items": [
+        {
+          "title": "Starts at 00:00",
+          "body": "Your first line has to begin at 00:00. A list that opens at 00:04 is treated as having no chapters, whatever follows it."
+        },
+        {
+          "title": "At least three lines",
+          "body": "Two timestamps with titles are not enough. The third one is what turns a list of times into youtube chapters."
+        },
+        {
+          "title": "Always in ascending order",
+          "body": "Each time must be later than the line above. One line that steps backwards ends the list at that point."
+        },
+        {
+          "title": "Ten seconds per chapter",
+          "body": "A chapter needs at least 10 seconds before the next one starts. Two titles closer together than that cannot both appear."
+        },
+        {
+          "title": "Times YouTube can read",
+          "body": "Minutes and seconds (MM:SS) or hours, minutes and seconds (HH:MM:SS) are what YouTube reads. The [timestamp format guide](/youtube-timestamp-format/) shows how to write each."
+        },
+        {
+          "title": "How this differs",
+          "body": "Tools that write chapters from a video, such as [TimeSkip](https://timeskip.io), ask you to install a Chrome extension (read 18 Dec 2026). This one opens in any browser and checks what you wrote."
+        },
+        {
+          "title": "If every line passes",
+          "body": "Still no chapters on the watch page? The [troubleshooting guide](/youtube-chapters-not-working/) covers causes outside the list, such as channel access."
+        },
+        {
+          "title": "Times scattered in notes",
+          "body": "The [timestamp formatter](/youtube-timestamp-formatter/) lines them up as one clean list before you check them here."
+        },
+        {
+          "title": "When you publish often",
+          "body": "Pro checks 10 videos in one paste and keeps 30 saved reports. Details are on the [paid plans](/pricing/) page."
+        }
+      ]
+    },
+    {
+      "id": "check-now",
+      "title": "Ready to check your list",
+      "body": "Paste your lines in the box above, then copy the fixed list into your description."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://site.example/#app",
+        "name": "YouTube Chapter Checker",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any (web browser)",
+        "description": "Checks the chapter timestamp lines a creator wrote for a YouTube video and returns a corrected, ready-to-paste list.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    ]
+  }
+}

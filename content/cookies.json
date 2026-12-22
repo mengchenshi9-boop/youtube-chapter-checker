@@ -1,0 +1,53 @@
+{
+  "title": "Cookie Policy | YouTube Chapter Checker",
+  "description": "Which cookies YouTube Chapter Checker and its analytics and payment providers set, what each one does, and how to block or delete them.",
+  "h1": "Cookie Policy",
+  "heroText": "YouTube Chapter Checker itself sets as little as possible. Most cookies you meet here come from the sign-in, payment and analytics services the site relies on.",
+  "ctas": [
+    {
+      "label": "Ask about cookies",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "cookies-in-use",
+      "title": "Cookies in use",
+      "body": "Cookies are small files a site stores in your browser. On this site they fall into three groups.",
+      "items": [
+        {
+          "title": "Sign-in",
+          "body": "A cookie keeps you signed in on this site after you log in. Without it you would have to sign in again on every page."
+        },
+        {
+          "title": "Checkout",
+          "body": "The payment processor sets its own cookies while you pay, to remember your checkout and to help prevent fraud. They belong to the processor, not to this site."
+        },
+        {
+          "title": "Analytics",
+          "body": "Microsoft Clarity uses cookies to follow a visit across pages so that a session recording and a heatmap can be made, as [Microsoft explains in its Clarity documentation](https://learn.microsoft.com/en-us/clarity/faq)."
+        }
+      ]
+    },
+    {
+      "id": "control",
+      "title": "Your control",
+      "body": "Your browser can block or delete cookies in its privacy settings. Blocking the sign-in cookie means signing in again on each visit; blocking the analytics cookies means your visits are simply not recorded."
+    },
+    {
+      "id": "changes",
+      "title": "Changes",
+      "body": "If a new service is added or an old one removed, this page is updated to match. The wider picture of what is stored is in the [privacy policy](/privacy/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "YouTube Chapter Checker"
+    }
+  }
+}
