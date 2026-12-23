@@ -199,6 +199,17 @@
       "copyContractRef": "copy:1f054dc69385e670a9f0e65cc9dd2a60c454222496a8babc63bb242152ae4be0",
       "verdict": "not_applicable",
       "lastModified": "2026-12-22"
+    },
+    {
+      "path": "/youtube-timestamp-formatter/",
+      "contentKey": "youtube-timestamp-formatter",
+      "role": "tool_adjacent",
+      "title": "YouTube Timestamp Generator: Write Chapters That Work",
+      "description": "Learn the timestamp format YouTube chapters need, with a worked 10-minute video example, then check your list free in the browser.",
+      "index": true,
+      "navLabel": "Timestamp Formatter",
+      "lastModified": "2026-12-23",
+      "canonical": "/youtube-timestamp-formatter/"
     }
   ],
   "nav": [
@@ -209,6 +220,10 @@
     {
       "label": "Pricing",
       "href": "/pricing/"
+    },
+    {
+      "label": "Timestamp Formatter",
+      "href": "/youtube-timestamp-formatter/"
     }
   ],
   "navGroups": [],
@@ -737,6 +752,10 @@
         {
           "label": "Chapter Checker",
           "href": "/"
+        },
+        {
+          "label": "Timestamp Formatter",
+          "href": "/youtube-timestamp-formatter/"
         }
       ]
     },

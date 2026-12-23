@@ -48,7 +48,7 @@
     {
       "id": "how-to-write",
       "title": "What to include",
-      "body": "Send the email address used at checkout, the date and amount of the charge, and one line on what went wrong. A screenshot of the receipt helps and is not required. You receive an answer on the same address."
+      "body": "Send the email address used at checkout, the date and amount of the charge, and one line on what went wrong. A screenshot of the receipt helps and is not required. You receive an answer on the same address. If a charge followed a chapter list the checker rejected, the [timestamp format guide](/youtube-timestamp-formatter/) shows the rules it applies."
     }
   ],
   "schema": {

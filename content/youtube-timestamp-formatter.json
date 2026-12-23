@@ -1,0 +1,77 @@
+{
+  "title": "YouTube Timestamp Generator: Write Chapters That Work",
+  "description": "Learn the timestamp format YouTube chapters need, with a worked 10-minute video example, then check your list free in the browser.",
+  "h1": "YouTube Timestamp Generator: How to Format Chapter Timestamps",
+  "heroText": "You have your chapter titles and you have your times. What you need now is those two things turned into the exact timestamp format the video description requires, line by line. This page shows the format, walks a complete example, and hands the finished list to the free checker.",
+  "ctas": [
+    {
+      "label": "Check my chapter list",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "line-format",
+      "title": "The line format",
+      "body": "Every chapter is one line in the description, and every line follows the same pattern: the timestamp first, then a space, then the chapter name. For a video under an hour, write minutes and seconds (0:00 Intro). For a video an hour or longer, add the hours (1:02:15 Q&A starts)."
+    },
+    {
+      "id": "chapter-rules",
+      "title": "YouTube's chapter rules",
+      "body": "Format alone is not enough. YouTube only shows chapters when the whole list satisfies these rules, which were last checked against [YouTube's official help page](https://support.google.com/youtube/answer/9884579) in June 2025.",
+      "items": [
+        {
+          "title": "At least three timestamps",
+          "body": "A list with one or two lines is treated as plain description text, not chapters."
+        },
+        {
+          "title": "The first timestamp is 0:00",
+          "body": "The list must start at the very beginning of the video."
+        },
+        {
+          "title": "Ascending order",
+          "body": "Each timestamp is later than the one above it."
+        },
+        {
+          "title": "Each chapter at least 10 seconds long",
+          "body": "Count the gap between a timestamp and the next one, and from the last timestamp to the end of the video."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example on a 10-minute video",
+      "body": "Here is a complete four-chapter list for a video that runs 10:00:\n\n0:00 Intro\n1:30 The problem\n4:45 The fix\n9:45 Wrap-up\n\nThe part people miss is the last chapter. The video ends at 10:00 and the last timestamp is 9:45, so the final chapter runs 15 seconds, which clears the 10-second minimum. Had the last line been 9:55, the final chapter would be only 5 seconds and the whole list would fail."
+    },
+    {
+      "id": "what-a-generator-does",
+      "title": "What a timestamp generator does and does not do",
+      "body": "A timestamp generator, including the one on this site, formats the times you already have: it tidies each line into the pattern above and reports any line that breaks the rules. It does not watch the video, and it does not write your chapter titles. The names and the times come from you, because only you know where each section starts."
+    },
+    {
+      "id": "publish-steps",
+      "title": "Publish the list",
+      "body": "Once every line checks out, publishing takes three steps.",
+      "items": [
+        {
+          "title": "Paste into the description",
+          "body": "In YouTube Studio, open the video and paste the list into the description box."
+        },
+        {
+          "title": "Save",
+          "body": "Save the change. The chapters are read from the description, not from a separate field."
+        },
+        {
+          "title": "Check the player",
+          "body": "Open the video and look for chapter markers on the progress bar and the chapter list under the video. If they are missing, a line failed a rule."
+        }
+      ]
+    },
+    {
+      "id": "check-your-list",
+      "title": "Check the finished list",
+      "body": "Before you publish, paste the finished list into the [chapter checker on the home page](/). It validates every rule above line by line, and when you enter the video's total duration it also checks the last chapter's length against the end of the video, the failure the example above shows. This site is not affiliated with YouTube, and all checking runs in your browser with nothing uploaded. Since the tool is free and no plan is sold, there is nothing to charge back; the [refund page](/refund/) explains how that applies to anything you might ever pay for here. When your list is formatted, run it through the checker on this page's home tool: check your chapters."
+    }
+  ]
+}
