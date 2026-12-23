@@ -6,437 +6,293 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "YouTube Chapter Checker",
-    "description": "",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "Home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "57fa90d105f095d3d950983bb59657a6a45da3c7f33fc0289cae286208dd2617",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:76e3adfbb5772e390f494b3b0f847ded2693b13d28de646492b79c3682e24b58",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-22"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Contact YouTube Chapter Checker",
-    "description": "Write to the person who runs YouTube Chapter Checker about a result that looks wrong, a missing feature, a plan or billing question, or a privacy request.",
-    "index": true,
-    "canonical": "/contact/",
-    "coverageMode": "inherited_template",
-    "publicExposure": true,
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "representativeScreenId": null,
-    "designIrHash": "30f6a6958e92f61289c7de23cc21d15ccad0fbfa52908b500402dcf4297204e4",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:68f0a6d2daeced2ad2cd0f94b0d1a5b0764edca873b091b3c134a735fa341d5b",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-22"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "YouTube Chapter Checker Pricing: Pro and Studio Plans",
-    "description": "Pro and Studio plans for creators who check YouTube chapters in batches and keep their reports. Start Pro for $1 in your first month, monthly or yearly billing.",
-    "index": true,
-    "canonical": "/pricing/",
-    "routeArchetype": "pricing",
-    "coverageMode": "direct_screen",
-    "publicExposure": true,
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "representativeScreenId": null,
-    "designIrHash": "68a596379e7e1e198b0af41e107deeadcbb13bbb5d6e8bb511c3e8770b777b54",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:66d883b9e66388eb38179853d5e89cc05f7cba520e3885a1859deacb70a9c0f7",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-22"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Privacy Policy | YouTube Chapter Checker",
-    "description": "What YouTube Chapter Checker collects when you use its tools, sign in, pay or write a message, who receives it, and how to ask for it to be deleted.",
-    "index": true,
-    "canonical": "/privacy/",
-    "routeArchetype": "legal",
-    "coverageMode": "inherited_template",
-    "publicExposure": true,
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:d692f3f46c20b63d07b81732df5aa5ba37a7bcb97be7cc152f03b92d6d287df3",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-22"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Terms of Service | YouTube Chapter Checker",
-    "description": "The terms for using YouTube Chapter Checker: what the tools do and do not promise, how paid plans renew, what you may not do, and who runs the site.",
-    "index": true,
-    "canonical": "/terms/",
-    "routeArchetype": "legal",
-    "coverageMode": "inherited_template",
-    "publicExposure": true,
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:2614d6bade5306f22bd3da90686a4bbb8b16f1a882095b645d816b72787d2b50",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-22"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "Cookie Policy | YouTube Chapter Checker",
-    "description": "Which cookies YouTube Chapter Checker and its analytics and payment providers set, what each one does, and how to block or delete them.",
-    "index": true,
-    "canonical": "/cookies/",
-    "routeArchetype": "legal",
-    "coverageMode": "inherited_template",
-    "publicExposure": true,
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:16d6c4f4216748218e4c78594a3b552485d4d5fe93ef94d86f76b3f1d7d28ac1",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-22"
-  },
-  {
-    "path": "/refund/",
-    "contentKey": "refund",
-    "title": "Cancellation & Refund Policy | YouTube Chapter Checker",
-    "description": "How to cancel a YouTube Chapter Checker plan, what happens to the rest of a paid period, and how a refund request is handled.",
-    "index": true,
-    "canonical": "/refund/",
-    "routeArchetype": "legal",
-    "coverageMode": "inherited_template",
-    "publicExposure": true,
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:1f054dc69385e670a9f0e65cc9dd2a60c454222496a8babc63bb242152ae4be0",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-22"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "YouTube Chapter Checker",
+      "description": "",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "57fa90d105f095d3d950983bb59657a6a45da3c7f33fc0289cae286208dd2617",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:76e3adfbb5772e390f494b3b0f847ded2693b13d28de646492b79c3682e24b58",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-22"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact YouTube Chapter Checker",
+      "description": "Write to the person who runs YouTube Chapter Checker about a result that looks wrong, a missing feature, a plan or billing question, or a privacy request.",
+      "index": true,
+      "canonical": "/contact/",
+      "coverageMode": "inherited_template",
+      "publicExposure": true,
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "representativeScreenId": null,
+      "designIrHash": "30f6a6958e92f61289c7de23cc21d15ccad0fbfa52908b500402dcf4297204e4",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:68f0a6d2daeced2ad2cd0f94b0d1a5b0764edca873b091b3c134a735fa341d5b",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-22"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "YouTube Chapter Checker Pricing: Pro and Studio Plans",
+      "description": "Pro and Studio plans for creators who check YouTube chapters in batches and keep their reports. Start Pro for $1 in your first month, monthly or yearly billing.",
+      "index": true,
+      "canonical": "/pricing/",
+      "routeArchetype": "pricing",
+      "coverageMode": "direct_screen",
+      "publicExposure": true,
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "representativeScreenId": null,
+      "designIrHash": "68a596379e7e1e198b0af41e107deeadcbb13bbb5d6e8bb511c3e8770b777b54",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:66d883b9e66388eb38179853d5e89cc05f7cba520e3885a1859deacb70a9c0f7",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-22"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy Policy | YouTube Chapter Checker",
+      "description": "What YouTube Chapter Checker collects when you use its tools, sign in, pay or write a message, who receives it, and how to ask for it to be deleted.",
+      "index": true,
+      "canonical": "/privacy/",
+      "routeArchetype": "legal",
+      "coverageMode": "inherited_template",
+      "publicExposure": true,
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:d692f3f46c20b63d07b81732df5aa5ba37a7bcb97be7cc152f03b92d6d287df3",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-22"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Service | YouTube Chapter Checker",
+      "description": "The terms for using YouTube Chapter Checker: what the tools do and do not promise, how paid plans renew, what you may not do, and who runs the site.",
+      "index": true,
+      "canonical": "/terms/",
+      "routeArchetype": "legal",
+      "coverageMode": "inherited_template",
+      "publicExposure": true,
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:2614d6bade5306f22bd3da90686a4bbb8b16f1a882095b645d816b72787d2b50",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-22"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Cookie Policy | YouTube Chapter Checker",
+      "description": "Which cookies YouTube Chapter Checker and its analytics and payment providers set, what each one does, and how to block or delete them.",
+      "index": true,
+      "canonical": "/cookies/",
+      "routeArchetype": "legal",
+      "coverageMode": "inherited_template",
+      "publicExposure": true,
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:16d6c4f4216748218e4c78594a3b552485d4d5fe93ef94d86f76b3f1d7d28ac1",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-22"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Cancellation & Refund Policy | YouTube Chapter Checker",
+      "description": "How to cancel a YouTube Chapter Checker plan, what happens to the rest of a paid period, and how a refund request is handled.",
+      "index": true,
+      "canonical": "/refund/",
+      "routeArchetype": "legal",
+      "coverageMode": "inherited_template",
+      "publicExposure": true,
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:1f054dc69385e670a9f0e65cc9dd2a60c454222496a8babc63bb242152ae4be0",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-22"
+    }
+  ],
   "nav": [
-  {
-    "label": "Checker",
-    "href": "/"
-  },
-  {
-    "label": "Pricing",
-    "href": "/pricing/"
-  }
-],
+    {
+      "label": "Checker",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
-  "background": "#163a47",
-  "surface": "#ffffff",
-  "text": "#10222a",
-  "accent": "#f5b82e",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "one title line over a single work card on a colour field; re",
-  "navigationModel": "a thin header: mark and wordmark left, Checker, Formatter, t",
-  "heroComposition": "compact h1 centred on the player ground, the tool directly u",
-  "radiusFamily": "tool card 18px, controls and buttons 10px, note blocks 12px",
-  "buttonGeometry": "48px tall, 22px side padding; one amber filled primary, outl",
-  "surfaceTreatment": "the dark player ground holds only the title and the white to",
-  "backgroundTexture": "none: two flat planes, player blue and white",
-  "dataDisplay": "a segmented chapter bar above per-line verdicts; times in ta",
-  "iconLanguage": "almost none: the chapter-bar mark, a copy icon, pass and err",
-  "sectionSequence": [
-    "title-line",
-    "tool",
-    "intro",
-    "what-the-checker-does-and-its-rule-notes",
-    "back-to-the-tool"
-  ],
-  "density": "compact",
-  "motion": "subtle",
-  "motionMotifs": [
-    "bar segments fill left to right on result",
-    "result lines rise 8px into place",
-    "copy button turns green with Copied"
-  ],
-  "typeScale": 1.35,
-  "headingWeight": 600,
-  "headingCase": "none",
-  "contentMeasure": 78,
-  "maxWidth": 1200,
-  "colors": {
     "background": "#163a47",
     "surface": "#ffffff",
     "text": "#10222a",
     "accent": "#f5b82e",
-    "secondary": "#2e8b6a",
-    "gradient": {
-      "angle": 165,
-      "from": "#314944",
-      "to": "#596040"
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "one title line over a single work card on a colour field; re",
+    "navigationModel": "a thin header: mark and wordmark left, Checker, Formatter, t",
+    "heroComposition": "compact h1 centred on the player ground, the tool directly u",
+    "radiusFamily": "tool card 18px, controls and buttons 10px, note blocks 12px",
+    "buttonGeometry": "48px tall, 22px side padding; one amber filled primary, outl",
+    "surfaceTreatment": "the dark player ground holds only the title and the white to",
+    "backgroundTexture": "none: two flat planes, player blue and white",
+    "dataDisplay": "a segmented chapter bar above per-line verdicts; times in ta",
+    "iconLanguage": "almost none: the chapter-bar mark, a copy icon, pass and err",
+    "sectionSequence": [
+      "title-line",
+      "tool",
+      "intro",
+      "what-the-checker-does-and-its-rule-notes",
+      "back-to-the-tool"
+    ],
+    "density": "compact",
+    "motion": "subtle",
+    "motionMotifs": [
+      "bar segments fill left to right on result",
+      "result lines rise 8px into place",
+      "copy button turns green with Copied"
+    ],
+    "typeScale": 1.35,
+    "headingWeight": 600,
+    "headingCase": "none",
+    "contentMeasure": 78,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#163a47",
+      "surface": "#ffffff",
+      "text": "#10222a",
+      "accent": "#f5b82e",
+      "secondary": "#2e8b6a",
+      "gradient": {
+        "angle": 165,
+        "from": "#314944",
+        "to": "#596040"
+      },
+      "font": "'Atkinson Hyperlegible', system-ui, sans-serif",
+      "headingFont": "'Outfit', 'Atkinson Hyperlegible', sans-serif"
     },
-    "font": "'Atkinson Hyperlegible', system-ui, sans-serif",
-    "headingFont": "'Outfit', 'Atkinson Hyperlegible', sans-serif"
-  },
-  "variantDefaults": {
-    "cards": "note blocks with a small chapter-segment block at the left o",
-    "faq": "question 17px semibold, answer directly under, no divider li",
-    "footer": "player-blue band: mark and wordmark left, link groups right,"
-  },
-  "aestheticDirection": "",
-  "customDialect": {
-    "space": {
-      "related": 0.9,
-      "group": 1.05,
-      "section": 1.1
+    "variantDefaults": {
+      "cards": "note blocks with a small chapter-segment block at the left o",
+      "faq": "question 17px semibold, answer directly under, no divider li",
+      "footer": "player-blue band: mark and wordmark left, link groups right,"
     },
-    "headingTracking": "-0.01em",
-    "displayFloorBoost": 1.05,
-    "textureOpacity": 0,
-    "motion": {
-      "duration": 0.8,
-      "distance": 0.6,
-      "ease": "cubic-bezier(0.3,0,0.2,1)"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "Three lines, ten seconds, and a 00:00.",
-    "lede": "Paste your chapter lines and see which one stops YouTube from showing them."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
+    "aestheticDirection": "",
+    "customDialect": {
+      "space": {
+        "related": 0.9,
+        "group": 1.05,
+        "section": 1.1
       },
-      {
-        "type": "hero",
-        "variant": "one compact title line on the player ground; the page's shor",
-        "emphasis": "lead"
-      },
-      {
-        "type": "tool",
-        "variant": "one white work card on the player ground; result opens with",
-        "capability": "chapter-checker",
-        "motion": "bar segments fill left to right when the result lands; reduc"
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 7,
-            "children": [
-              {
-                "type": "prose",
-                "source": "about",
-                "emphasis": "normal"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 5,
-            "children": [
-              {
-                "type": "cards",
-                "variant": "note blocks with a small chapter-segment block at the left o",
-                "source": "about"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "actions",
-        "variant": "one line and one amber button linking to #tool",
-        "source": "check-now"
-      },
-      {
-        "type": "footer"
+      "headingTracking": "-0.01em",
+      "displayFloorBoost": 1.05,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.8,
+        "distance": 0.6,
+        "ease": "cubic-bezier(0.3,0,0.2,1)"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "one headline line and one sentence; the page's buttons sit i",
-          "source": "opening"
-        },
-        {
-          "type": "cards",
-          "variant": "plan cards side by side under a monthly/yearly toggle; the r",
-          "source": "plans"
-        },
-        {
-          "type": "table",
-          "variant": "comparison table with Free, Pro and Studio columns, the reco",
-          "source": "compare"
-        },
-        {
-          "type": "prose",
-          "source": "trust"
-        },
-        {
-          "type": "faq",
-          "variant": "collapsed questions"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Three lines, ten seconds, and a 00:00.",
+      "lede": "Paste your chapter lines and see which one stops YouTube from showing them."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "source": "opening"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 6,
-              "children": [
-                {
-                  "type": "actions",
-                  "label": "Write to the owner"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 6,
-              "children": [
-                {
-                  "type": "cards",
-                  "variant": "note blocks with a segment block at each title",
-                  "source": "what-to-send"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "prose",
-          "source": "what-to-expect"
-        },
-        {
-          "type": "cards",
-          "source": "outside-our-reach"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -491,268 +347,429 @@
         }
       ]
     }
-  }
-},
+  },
+  "routeCompositions": {
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one headline line and one sentence; the page's buttons sit i",
+            "source": "opening"
+          },
+          {
+            "type": "cards",
+            "variant": "plan cards side by side under a monthly/yearly toggle; the r",
+            "source": "plans"
+          },
+          {
+            "type": "table",
+            "variant": "comparison table with Free, Pro and Studio columns, the reco",
+            "source": "compare"
+          },
+          {
+            "type": "prose",
+            "source": "trust"
+          },
+          {
+            "type": "faq",
+            "variant": "collapsed questions"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "source": "opening"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "actions",
+                    "label": "Write to the owner"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "note blocks with a segment block at each title",
+                    "source": "what-to-send"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "source": "what-to-expect"
+          },
+          {
+            "type": "cards",
+            "source": "outside-our-reach"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one compact title line on the player ground; the page's shor",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "one white work card on the player ground; result opens with",
+            "capability": "chapter-checker",
+            "motion": "bar segments fill left to right when the result lands; reduc"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "about",
+                    "emphasis": "normal"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "note blocks with a small chapter-segment block at the left o",
+                    "source": "about"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "actions",
+            "variant": "one line and one amber button linking to #tool",
+            "source": "check-now"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
   "capabilities": [],
   "toolSpecs": [
-  {
-    "id": "chapter-checker",
-    "title": "YouTube Chapter Generator Checker",
-    "jtbd": "Parse each pasted line as a timestamp (M:SS, MM:SS or HH:MM:SS) followed by a title. Judge the list by YouTube's rules: first timestamp is 00:00, at least three lines, ascending order, each chapter at least 10 seconds; when a video length i",
-    "inputs": [
-      {
-        "id": "lines",
-        "kind": "text",
-        "label": "Paste your chapter lines",
-        "placeholder": "00:00 Intro 00:45 Gear 2:10 Questions",
-        "required": true,
-        "multiline": true,
-        "typical": {
+    {
+      "id": "chapter-checker",
+      "title": "YouTube Chapter Generator Checker",
+      "jtbd": "Parse each pasted line as a timestamp (M:SS, MM:SS or HH:MM:SS) followed by a title. Judge the list by YouTube's rules: first timestamp is 00:00, at least three lines, ascending order, each chapter at least 10 seconds; when a video length i",
+      "inputs": [
+        {
+          "id": "lines",
           "kind": "text",
-          "profile": "3-40 lines, one time and one title each, under 4 KB"
+          "label": "Paste your chapter lines",
+          "placeholder": "00:00 Intro 00:45 Gear 2:10 Questions",
+          "required": true,
+          "multiline": true,
+          "typical": {
+            "kind": "text",
+            "profile": "3-40 lines, one time and one title each, under 4 KB"
+          }
+        },
+        {
+          "id": "duration",
+          "kind": "number",
+          "label": "Video length in seconds (optional)",
+          "placeholder": "600"
         }
+      ],
+      "output": {
+        "label": "Checked lines",
+        "description": "Summary line, segmented chapter bar, per-line verdicts, corrected list and a Copy button [data-copy-result]; the result region is [data-tool-output]"
       },
-      {
-        "id": "duration",
-        "kind": "number",
-        "label": "Video length in seconds (optional)",
-        "placeholder": "600"
-      }
-    ],
-    "output": {
-      "label": "Checked lines",
-      "description": "Summary line, segmented chapter bar, per-line verdicts, corrected list and a Copy button [data-copy-result]; the result region is [data-tool-output]"
-    },
-    "acceptance": [
-      {
-        "id": "all-pass",
-        "given": {
-          "lines": "00:00 Intro\n00:10 Setup\n00:20 Questions"
+      "acceptance": [
+        {
+          "id": "all-pass",
+          "given": {
+            "lines": "00:00 Intro\n00:10 Setup\n00:20 Questions"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "3 of 3 lines pass"
+            },
+            {
+              "kind": "contains",
+              "value": "00:20 Questions"
+            }
+          ]
         },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "3 of 3 lines pass"
+        {
+          "id": "fixes",
+          "given": {
+            "lines": "00:04 Intro\n00:10 Setup\n00:13 Questions\n00:40 Wrap"
           },
-          {
-            "kind": "contains",
-            "value": "00:20 Questions"
-          }
-        ]
-      },
-      {
-        "id": "fixes",
-        "given": {
-          "lines": "00:04 Intro\n00:10 Setup\n00:13 Questions\n00:40 Wrap"
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "2 of 4 lines pass"
+            },
+            {
+              "kind": "contains",
+              "value": "not 00:00"
+            },
+            {
+              "kind": "contains",
+              "value": "less than 10 seconds"
+            },
+            {
+              "kind": "contains",
+              "value": "00:20 Questions"
+            }
+          ]
         },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "2 of 4 lines pass"
+        {
+          "id": "out-of-order",
+          "given": {
+            "lines": "00:00 Intro\n05:00 Gear\n01:30 Questions"
           },
-          {
-            "kind": "contains",
-            "value": "not 00:00"
-          },
-          {
-            "kind": "contains",
-            "value": "less than 10 seconds"
-          },
-          {
-            "kind": "contains",
-            "value": "00:20 Questions"
-          }
-        ]
-      },
-      {
-        "id": "out-of-order",
-        "given": {
-          "lines": "00:00 Intro\n05:00 Gear\n01:30 Questions"
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Out of order"
+            },
+            {
+              "kind": "contains",
+              "value": "1 of 3 lines pass"
+            }
+          ]
         },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Out of order"
+        {
+          "id": "too-few",
+          "given": {
+            "lines": "00:00 Intro\n01:00 Outro"
           },
-          {
-            "kind": "contains",
-            "value": "1 of 3 lines pass"
-          }
-        ]
-      },
-      {
-        "id": "too-few",
-        "given": {
-          "lines": "00:00 Intro\n01:00 Outro"
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "At least three timestamps"
+            }
+          ],
+          "expectedState": "error"
         },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "At least three timestamps"
-          }
-        ],
-        "expectedState": "error"
-      },
-      {
-        "id": "unreadable-and-length",
-        "given": {
-          "lines": "00:00 Intro\n00:30 Setup\n1.05 Questions\n02:00 Wrap",
-          "duration": "60"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "cannot read"
+        {
+          "id": "unreadable-and-length",
+          "given": {
+            "lines": "00:00 Intro\n00:30 Setup\n1.05 Questions\n02:00 Wrap",
+            "duration": "60"
           },
-          {
-            "kind": "contains",
-            "value": "beyond the video length"
-          },
-          {
-            "kind": "contains",
-            "value": "2 of 4 lines pass"
-          }
-        ]
-      }
-    ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "Checking runs in your browser; the lines you paste are not sent anywhere."
-  }
-],
-  "runtimeRequirements": {"requiresCapability":false,"requiredCapabilityOperations":[],"requiresAuth":true,"requiresBilling":false},
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "cannot read"
+            },
+            {
+              "kind": "contains",
+              "value": "beyond the video length"
+            },
+            {
+              "kind": "contains",
+              "value": "2 of 4 lines pass"
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Checking runs in your browser; the lines you paste are not sent anywhere."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": false,
+    "requiredCapabilityOperations": [],
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in"]},
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "78b8014ba580936540045dedb073f6d3aeee3ed2311193a5f30811c185e4851b",
   "assetPlan": [
-  {
-    "path": "/images/studio-phone.png",
-    "subject": "a hand holding a phone showing a video edit screen",
-    "purpose": "",
-    "alt": "A hand holding a phone with a video editing screen open",
-    "source": "https://images.pexels.com/photos/1188750/pexels-photo-1188750.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/black-android-smartphone-1188750/",
-    "license": "pexels-license",
-    "attribution": "Alex Fu via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/youtube-chapters-not-working/",
-    "sectionId": "studio",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "set to its column width with square corners on the white ground, caption 13px muted at the left edge",
-    "caption": "A phone is enough to edit a video's description in YouTube Studio."
-  },
-  {
-    "path": "/images/entities/videos-per-batch.svg",
-    "subject": "Videos per batch",
-    "purpose": "",
-    "alt": "Videos per batch",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Videos per batch",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/saved-reports.svg",
-    "subject": "Saved reports",
-    "purpose": "",
-    "alt": "Saved reports",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Saved reports",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/suits.svg",
-    "subject": "Suits",
-    "purpose": "",
-    "alt": "Suits",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Suits",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/studio-phone.png",
+      "subject": "a hand holding a phone showing a video edit screen",
+      "purpose": "",
+      "alt": "A hand holding a phone with a video editing screen open",
+      "source": "https://images.pexels.com/photos/1188750/pexels-photo-1188750.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/black-android-smartphone-1188750/",
+      "license": "pexels-license",
+      "attribution": "Alex Fu via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/youtube-chapters-not-working/",
+      "sectionId": "studio",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "set to its column width with square corners on the white ground, caption 13px muted at the left edge",
+      "caption": "A phone is enough to edit a video's description in YouTube Studio."
+    },
+    {
+      "path": "/images/entities/videos-per-batch.svg",
+      "subject": "Videos per batch",
+      "purpose": "",
+      "alt": "Videos per batch",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Videos per batch",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/saved-reports.svg",
+      "subject": "Saved reports",
+      "purpose": "",
+      "alt": "Saved reports",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Saved reports",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/suits.svg",
+      "subject": "Suits",
+      "purpose": "",
+      "alt": "Suits",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Suits",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{--background:#163A47;--surface:#FFFFFF;--surface-alt:#EAF1F3;--text:#10222A;--muted:#4A6470;--accent:#F5B82E;--on-accent:#1A1200;--secondary:#2E8B6A;--danger:#C8402F;--radius:14px;--headingFont:'Outfit','Atkinson Hyperlegible',sans-serif;--font:'Atkinson Hyperlegible',system-ui,sans-serif}\nhtml{background:var(--surface)}\nbody{color:var(--text);line-height:1.6}\nh1,h2,h3{font-family:var(--headingFont);letter-spacing:-0.01em}\n.ss-primary{background:var(--accent);color:var(--on-accent);border-radius:10px;min-height:48px;font-weight:600;transition:background 150ms ease,transform 100ms ease}\n.ss-primary:hover{background:#FFC94A}\n.ss-primary:active{transform:translateY(1px);background:#E3A81F}\n.ss-primary:focus-visible{outline:3px solid var(--surface);outline-offset:2px}\n.ss-primary[aria-disabled=\"true\"]{background:var(--accent);color:var(--on-accent);opacity:.45;cursor:not-allowed}\n.ss-secondary{background:transparent;color:var(--text);border:2px solid var(--text);border-radius:10px;min-height:48px}\n.ss-secondary:hover{background:var(--surface-alt)}\n.ss-drop{border:2px solid var(--muted);border-radius:10px;background:var(--surface)}\n.ss-drop:hover{border-color:var(--text)}\n.ss-drop.dragover{border-color:var(--accent);background:#FFF6DC}\ntextarea,input[type=number],select{border:2px solid var(--muted);border-radius:10px;min-height:48px;font:inherit;color:var(--text);background:var(--surface)}\ntextarea:hover,input:hover{border-color:var(--text)}\ntextarea:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:1px}\nselect{appearance:none}\n.chapter-bar{display:flex;gap:3px;height:12px;border-radius:6px;overflow:hidden;background:var(--surface-alt)}\n.chapter-bar span{background:var(--secondary)}\n.chapter-bar span.bad{background:var(--danger)}\n@keyframes seg{from{transform:scaleX(0)}to{transform:scaleX(1)}}\n.chapter-bar span{transform-origin:left;animation:seg 300ms ease both}\n@media (prefers-reduced-motion: reduce){.chapter-bar span{animation:none}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "chapter-checker"
+    "executableCapabilityIds": [
+      "chapter-checker"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&display=swap"
   ],
-  "authE2E": false,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&display=swap"],
   "ogImage": "/images/studio-phone.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Tools",
-    "links": [
-      {
-        "label": "Chapter Checker",
-        "href": "/"
-      }
-    ]
-  },
-  {
-    "title": "Site",
-    "links": [
-      {
-        "label": "Pricing",
-        "href": "/pricing/"
-      },
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      },
-      {
-        "label": "Privacy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms",
-        "href": "/terms/"
-      },
-      {
-        "label": "Cookies",
-        "href": "/cookies/"
-      },
-      {
-        "label": "Refunds",
-        "href": "/refund/"
-      }
+    {
+      "title": "Tools",
+      "links": [
+        {
+          "label": "Chapter Checker",
+          "href": "/"
+        }
+      ]
+    },
+    {
+      "title": "Site",
+      "links": [
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        },
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookies",
+          "href": "/cookies/"
+        },
+        {
+          "label": "Refunds",
+          "href": "/refund/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "YouTube Chapter Checker is an independent site run by its owner and is not affiliated with YouTube. Results are an aid; YouTube decides what appears on a video.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in"
     ]
   }
-],
-  "footerNote": "YouTube Chapter Checker is an independent site run by its owner and is not affiliated with YouTube. Results are an aid; YouTube decides what appears on a video."
 }

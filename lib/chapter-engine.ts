@@ -86,6 +86,7 @@ const allPass = (count: number, total: number) => `${count} of ${total} lines pa
 
 export function checkChapters(input: CheckInput, words: {
   notZero: string; order: string; short: string; unreadable: string; beyond: string; noTitle: string; few: string; none: string;
+  lastShort: (seconds: number) => string; lastUnverified: string; lastUnverifiedMessage: string;
 }): CheckResult {
   const parsed = parseLines(input.lines ?? "");
   const duration = input.duration && input.duration > 0 ? input.duration : null;
@@ -131,6 +132,27 @@ export function checkChapters(input: CheckInput, words: {
     verdicts.push({ raw: line.raw, fixed, ok: reasons.length === 0, reasons });
   }
 
+  // The last chapter runs from its start to the end of the video, so only the
+  // video length can prove it reaches the 10-second minimum. It is never moved to pass.
+  const last = [...verdicts].reverse().find((v) => v.fixed !== null);
+  let unverified = false;
+  if (last) {
+    const start = parseTimestamp(last.fixed!.split(" ")[0]) ?? 0;
+    if (duration !== null && duration <= start) {
+      last.reasons.push(words.beyond);
+      last.fixed = null;
+    } else if (duration !== null && duration - start < MIN_CHAPTER_SECONDS) {
+      last.reasons.push(words.lastShort(duration - start));
+      last.fixed = null;
+    } else if (duration === null) {
+      last.reasons.push(words.lastUnverified);
+      unverified = true;
+    }
+    last.ok = last.reasons.length === 0;
+  }
+  const correctedNow = verdicts.filter((v) => v.fixed !== null).map((v) => v.fixed!);
+  corrected.splice(0, corrected.length, ...correctedNow);
+
   const pass = verdicts.filter((v) => v.ok).length;
   const total = verdicts.length;
   const readable = parsed.filter((p) => p.seconds !== null).length;
@@ -150,5 +172,5 @@ export function checkChapters(input: CheckInput, words: {
   if (readable < MIN_CHAPTERS) {
     return { state: "error", summary: allPass(pass, total), message: words.few, verdicts, corrected, segments };
   }
-  return { state: "result", summary: allPass(pass, total), message: null, verdicts, corrected, segments };
+  return { state: "result", summary: allPass(pass, total), message: unverified ? words.lastUnverifiedMessage : null, verdicts, corrected, segments };
 }

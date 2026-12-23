@@ -39,6 +39,7 @@ export default function ChapterChecker({ t, id = "chapter-tool" }: Props) {
     return checkChapters({ lines, duration }, {
       notZero: t.reasonNotZero, order: t.reasonOrder, short: t.reasonShort,
       unreadable: t.reasonUnreadable, beyond: t.reasonBeyond, noTitle: t.reasonNoTitle, few: t.fewMessage, none: t.noneMessage,
+      lastShort: (seconds: number) => formatMessage(t.reasonLastShort, { seconds }), lastUnverified: t.reasonLastUnverified, lastUnverifiedMessage: t.lastUnverifiedMessage,
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [run]);
