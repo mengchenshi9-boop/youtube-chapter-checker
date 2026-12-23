@@ -19,33 +19,59 @@
     {
       "id": "about",
       "title": "What the checker does",
-      "body": "Paste the timestamp lines you drafted by hand or with a YouTube chapters generator. Each line is checked against the rules YouTube applies before it shows chapters, and the ones that break a rule are marked with the reason. The checker runs in your browser, needs no sign-in and is free.",
-      "items": [
-        {
-          "title": "Starts at 00:00",
-          "body": "The first line must begin at 00:00. A list that opens at 00:04 shows no chapters at all, however good the rest is. The checker marks the line and the corrected list starts it at 00:00."
-        },
-        {
-          "title": "At least three chapters",
-          "body": "A list needs at least three timestamps that each have a title. Fewer than that and YouTube treats the description as plain text, so the checker tells you before you publish."
-        },
-        {
-          "title": "Always in ascending order",
-          "body": "Each timestamp must be later than the one above it. A line that steps backwards is flagged, and so is every line after it, since YouTube stops reading the list there."
-        },
-        {
-          "title": "Ten seconds per chapter",
-          "body": "Two timestamps closer together than 10 seconds cannot both become chapters. The checker flags the second one and, in the corrected list, moves it 10 seconds after the previous start."
-        },
-        {
-          "title": "Times YouTube can read",
-          "body": "Write each time as minutes and seconds (0:00 or 00:00) or as hours, minutes and seconds (1:02:03). A line whose time cannot be read this way is marked as unreadable rather than silently skipped."
-        },
-        {
-          "title": "Titles and the video's length",
-          "body": "A timestamp with no title after it is flagged. If you enter the video's length, the checker also marks any timestamp that falls after the end of the video."
-        }
-      ]
+      "body": "Paste the lines you drafted by hand or with a YouTube chapters generator. Each line is checked against the rules YouTube applies before it shows chapters. The checker runs in your browser, needs no sign-in and is free.",
+      "table": {
+        "caption": "YouTube's chapter rules and what the checker does with each",
+        "columns": [
+          "Rule",
+          "What goes wrong",
+          "What the checker does"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Starts at 00:00",
+              "A list that opens at 00:04 shows no chapters at all, however good the rest is.",
+              "Marks the line; the corrected list starts it at 00:00."
+            ]
+          },
+          {
+            "cells": [
+              "At least three chapters",
+              "With fewer than three titled timestamps, YouTube treats the description as plain text.",
+              "Tells you before you publish."
+            ]
+          },
+          {
+            "cells": [
+              "Always in ascending order",
+              "Each time must be later than the one above it. YouTube stops reading the list at a line that steps backwards.",
+              "Flags that line and every line after it."
+            ]
+          },
+          {
+            "cells": [
+              "Ten seconds per chapter",
+              "Two timestamps closer together than 10 seconds cannot both become chapters.",
+              "Flags the second and moves it 10 seconds after the previous start in the corrected list."
+            ]
+          },
+          {
+            "cells": [
+              "Times YouTube can read",
+              "Minutes and seconds (0:00 or 00:00), or hours, minutes and seconds (1:02:03).",
+              "Marks an unreadable line rather than silently skipping it."
+            ]
+          },
+          {
+            "cells": [
+              "Titles and the video's length",
+              "A timestamp with no title after it. With the length entered, a time past the end of the video.",
+              "Flags both."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "check-now",
@@ -78,7 +104,7 @@
     },
     {
       "question": "What are YouTube's requirements for chapters?",
-      "answer": "The first timestamp must be 00:00, there must be at least three chapters, each needs a title, the timestamps must be in ascending order, and each chapter must last at least 10 seconds."
+      "answer": "The first timestamp must be 00:00, there must be at least three chapters, each needs a title, the timestamps must be in ascending order, and each chapter must last [at least 10 seconds](https://support.google.com/youtube/answer/9884579), by YouTube's own rules."
     },
     {
       "question": "How do I write a timestamp YouTube accepts?",

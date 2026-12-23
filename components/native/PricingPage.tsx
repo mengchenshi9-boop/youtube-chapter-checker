@@ -27,10 +27,10 @@ export default function PricingPage({ route, content, config }: PageProps) {
               features={[t.studioFeature1, t.studioFeature2, t.proFeature3]}
               action={<span className="ss-soon">{t.planSoon}</span>} />
             <PlanCard name="Pro" price="$6.58" period={t.perMonth} featured billing="year" terms={t.proYearlyTerms}
-              features={[t.proFeature1, t.proFeature2, t.proFeature3]}
+              features={[t.yearlyFeature1, t.yearlyFeature2, t.proFeature3]}
               action={<span className="ss-soon">{t.planSoon}</span>} />
             <PlanCard name="Studio" price="$14.08" period={t.perMonth} billing="year" terms={t.studioYearlyTerms}
-              features={[t.studioFeature1, t.studioFeature2, t.proFeature3]}
+              features={[t.yearlyFeature1, t.yearlyFeature2, t.studioFeature3]}
               action={<span className="ss-soon">{t.planSoon}</span>} />
           </Plans>
         </Section>

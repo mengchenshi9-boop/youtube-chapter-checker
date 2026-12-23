@@ -23,7 +23,7 @@ p, li { text-wrap: pretty; line-height: 1.6; }
 
 /* First screen: the tool on the deep ground */
 .home-hero, .contact-hero { background: var(--deep); color: #fff; padding-top: 32px; }
-.home-hero h1, .contact-hero h1 { color: #fff; font-size: clamp(26px, 3vw, 38px); }
+.home-hero h1, .contact-hero h1 { color: #fff; font-size: var(--text-display, clamp(32px, 4.4vw, 56px)); line-height: 1.05; }
 .home-hero .ss-hero-intro, .home-hero p, .contact-hero .ss-hero-intro, .contact-hero p, .home-hero label, .contact-hero label { color: #e6edf0; }
 .home-hero .ss-hint, .contact-hero .ss-hint { color: #e6edf0; }
 .home-tool-title { text-align: center; }
@@ -105,8 +105,11 @@ body, button, input, textarea, select { font-family: var(--font-body); }
 .contact-retention { margin: 14px 0 0; font-size: 14px; }
 
 /* Pricing */
-.pricing-lead .pricing-title { font-size: var(--step-4); }
+.pricing-lead .pricing-title { font-size: var(--text-display, clamp(32px, 4.4vw, 56px)); line-height: 1.05; }
 .pricing-lede { max-width: 70ch; }
+
+/* Reading text: one measure on every page (the kit's token; 80ch ran 100+ characters here) */
+main, .ss-hero { --ss-measure: 62ch; }
 .pricing-plans { margin: 24px 0; }
 .pricing-table { margin: 24px 0; }
 
@@ -115,15 +118,20 @@ body, button, input, textarea, select { font-family: var(--font-body); }
 .legal-body h2 { margin-top: 32px; }
 
 /* ── Legal pages: the page title, then sections on the reading column ── */
-.cc-prose-head { box-sizing: border-box; padding: 56px 24px 8px; inline-size: min(80ch, 100% - 2 * var(--ss-gutter, 24px)); margin-inline: auto; }
-.cc-prose-head h1 { font-size: 44px; line-height: 1.15; margin: 0; }
+.cc-prose-head { box-sizing: border-box; padding: 56px 24px 8px; inline-size: min(64ch, 100% - 2 * var(--ss-gutter, 24px)); margin-inline: auto; }
+.cc-prose-head h1 { font-size: var(--text-display, 44px); line-height: 1.1; margin: 0; }
 .cc-prose-head p { margin: 14px 0 0; font-size: 20px; color: var(--muted); line-height: 1.6; }
-.cc-prose { box-sizing: border-box; inline-size: min(80ch, 100% - 2 * var(--ss-gutter, 24px)); margin-inline: auto; padding-block: 24px 64px; }
+.cc-prose { box-sizing: border-box; inline-size: min(64ch, 100% - 2 * var(--ss-gutter, 24px)); margin-inline: auto; padding-block: 24px 64px; }
+.home-rules th:first-child { white-space: nowrap; }
 .cc-prose section { margin-top: 40px; }
 .cc-prose h2 { font-size: 28px; line-height: 1.25; margin: 0 0 12px; }
 .cc-prose p, .cc-prose li { font-size: 17px; line-height: 1.7; overflow-wrap: anywhere; }
 .cc-prose ul, .cc-prose ol { padding-left: 1.4em; margin: 12px 0 0; }
 .cc-prose li { margin-top: 8px; }
+/* A titled list item: its bold lead reads as a heading, its text as the body */
+.cc-prose li > strong:first-child { display: block; }
+.home-figure { margin: var(--space-m) 0 0; }
+.home-figure img { display: block; inline-size: min(100%, 440px); border-radius: var(--radius-m, 12px); height: auto; }
 main, .ss-container, .ss-head, section, article, .ss-tool { min-width: 0; }
 
 /* Skip link: off the canvas until it takes focus. */

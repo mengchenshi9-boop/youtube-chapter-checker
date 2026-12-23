@@ -76,6 +76,8 @@ const primary = {
   studioFeature2: "Keep 200 checked videos with search",
   studioFeature3: "Export client-ready reports (CSV and PDF)",
   studioFeature4: "Priority email support",
+  yearlyFeature1: "The same limits as the monthly plan, kept for 12 months",
+  yearlyFeature2: "Billed once a year instead of every month",
   proIntroTerms: "$1 for your first month for new customers, then $9/mo",
   proTerms: "$9 a month. Cancel any time.",
   planSoon: "Coming soon",
