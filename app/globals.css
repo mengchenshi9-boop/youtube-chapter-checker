@@ -10,7 +10,7 @@
   --radius-xl: 18px;
 }
 
-:root { --radius: 18px; --radius-s: 10px; --line: #b9c6cb; }
+:root { --radius: 18px; --radius-s: 10px; --line: #b9c6cb; --field-line: #6b7b82; }
 html { font-family: var(--font-body); color: var(--text); background: var(--surface); }
 h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; }
 p, li { text-wrap: pretty; line-height: 1.6; }
@@ -32,10 +32,19 @@ p, li { text-wrap: pretty; line-height: 1.6; }
 .home-hero .ss-tool :is(p, label, .ss-hint):not(.cc-tag), .contact-hero .ss-tool :is(p, label):not(.cc-tag) { color: var(--text); }
 
 /* Checker */
-.cc-lines textarea, .cc-tool textarea { width: 100%; min-height: 120px; padding: 12px 14px; border: 2px solid var(--line); border-radius: var(--radius-s); background: var(--surface); color: var(--text); font: 15px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; resize: vertical; }
-.cc-duration-input { width: 96px; min-height: 44px; padding: 0 12px; border: 2px solid var(--line); border-radius: var(--radius-s); background: var(--surface); color: var(--text); font: inherit; }
+.cc-lines textarea, .cc-tool textarea { width: 100%; min-height: 120px; padding: 12px 14px; border: 2px solid var(--field-line); border-radius: var(--radius-s); background: var(--surface); color: var(--text); font: 15px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; resize: vertical; }
+.cc-duration-input { width: 96px; min-height: 44px; padding: 0 12px; border: 2px solid var(--field-line); border-radius: var(--radius-s); background: var(--surface); color: var(--text); font: inherit; }
 .cc-tool { color: var(--text); }
-.cc-tool > * { margin-block: 0 14px; }
+.cc-tool > * { margin-block: 0 12px; }
+/* desktop: the whole loop (input, start, result, copy) fits one 1440x900 screen: the result sits beside the input */
+@media (min-width: 1024px) {
+  .cc-tool { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 32px; align-items: start; }
+  .cc-tool > :not(.cc-result) { grid-column: 1; }
+  .cc-tool > .cc-result { grid-column: 2; grid-row: 1 / span 8; align-self: start; margin-block: 0; }
+  .cc-tool:not(:has(> .cc-result)) > * { grid-column: 1 / -1; }
+}
+/* narrow screens: the label column of a comparison table keeps its words readable */
+.ss-scroll table :is(th, td):first-child { min-inline-size: 8.5rem; }
 .cc-tool > :first-child { margin-block-start: 0; }
 .cc-tool > :last-child { margin-block-end: 0; }
 .cc-tool :is(summary, .ss-secondary, .cc-file):hover { color: var(--accent); border-color: var(--accent); }
@@ -47,7 +56,7 @@ p, li { text-wrap: pretty; line-height: 1.6; }
 .cc-check:active:not([aria-disabled="true"]) { transform: translateY(2px); filter: brightness(0.92); }
 .cc-check:focus-visible { outline: 3px solid var(--deep); outline-offset: 3px; }
 .cc-check[aria-disabled="true"] { opacity: 0.55; }
-.cc-tool :is(textarea, input):hover { border-color: var(--muted); }
+.cc-tool :is(textarea, input):hover { border-color: var(--deep); }
 .cc-tool :is(textarea, input):focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; border-color: var(--deep); }
 .cc-tool :is(textarea, input)[aria-invalid="true"] { border-color: var(--danger); }
 .cc-input-actions, .cc-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
@@ -58,7 +67,7 @@ body, button, input, textarea, select { font-family: var(--font-body); }
 .cc-quiet, .cc-tool summary { font-size: 15px; }
 .cc-label { display: grid; gap: 6px; font-weight: 600; }
 .cc-duration { display: flex; gap: 12px; align-items: end; flex-wrap: wrap; }
-.cc-error, .cc-message { font-size: 14px; margin: 6px 0 0; }
+.cc-error, .cc-message { font-size: 14px; margin: 2px 0 0; }
 .cc-error { color: var(--danger); font-weight: 600; }
 .cc-message { color: var(--muted); }
 .chapter-bar { display: flex; height: 34px; border-radius: 8px; overflow: hidden; background: var(--surface-alt); }
@@ -76,20 +85,22 @@ body, button, input, textarea, select { font-family: var(--font-body); }
 .cc-tag.ok { background: var(--secondary); color: #fff; }
 .cc-tag.bad { background: var(--danger); color: #fff; }
 .cc-verdicts { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 6px; font-size: 15px; }
-.cc-verdicts li { display: grid; grid-template-columns: 64px 1fr; gap: 12px; padding: 10px 12px; border-radius: var(--radius-s); background: var(--surface-alt); }
+.cc-verdicts li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 10px 12px; border-radius: var(--radius-s); background: var(--surface-alt); }
 .cc-verdicts li.bad { background: #f6dcd8; }
 .cc-verdicts li.ok { background: #d9efe5; }
 .cc-verdict { font-weight: 700; font-size: 13px; }
 .cc-verdicts li.bad .cc-verdict { color: var(--danger); }
 .cc-verdicts li.ok .cc-verdict { color: var(--secondary); }
 .cc-sub { display: block; color: var(--muted); font-size: 13px; }
-.cc-reasons { margin: 4px 0 0; padding-left: 18px; font-size: 14px; }
+.cc-corrected { padding-block: 6px; }
+.cc-corrected > .cc-fixed { margin-top: 2px; }
+.cc-reasons { grid-column: 1 / -1; margin: 4px 0 0; padding-left: 18px; font-size: 14px; }
 .cc-fixed, .cc-raw, .cc-corrected { margin: 10px 0 0; padding: 12px 14px; border-radius: var(--radius-s); background: var(--surface-alt); font: 14px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
 
 /* Contact form */
 .contact-fields { display: grid; gap: 16px; text-align: left; }
 .contact-fields label { display: grid; gap: 6px; font-weight: 600; }
-.contact-fields input, .contact-fields textarea { width: 100%; padding: 12px 14px; border: 2px solid var(--line); border-radius: var(--radius-s); background: var(--surface); color: var(--text); font: inherit; }
+.contact-fields input, .contact-fields textarea { width: 100%; padding: 12px 14px; border: 2px solid var(--field-line); border-radius: var(--radius-s); background: var(--surface); color: var(--text); font: inherit; }
 .contact-fields textarea { min-height: 160px; resize: vertical; }
 .contact-fields :is(input, textarea):hover { border-color: var(--muted); }
 .contact-fields :is(input, textarea):focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; border-color: var(--deep); }

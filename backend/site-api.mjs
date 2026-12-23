@@ -412,7 +412,11 @@ async function route(request, env, url, path, method) {
     const count = (rateBucket.get(hourKey + ip) || 0) + 1;
     rateBucket.set(hourKey + ip, count);
     if (count > 5 || Number(recent) > 60) return err(429, "too_many_messages");
-    await env.DB.prepare("INSERT INTO shipsite_contact_messages (id, name, email, message, created_at) VALUES (?, ?, ?, ?, ?)").bind(id("m"), String(body?.name || "").trim().slice(0, 120), email, message.slice(0, 5000), now()).run();
+    // Same row shape as the owner's Studio inbox (msg_ id, path, payload JSON with name, email and message).
+    const name = String(body?.name || "").trim().slice(0, 120);
+    const payload = JSON.stringify({ name, email, message: message.slice(0, 5000) });
+    const msgId = "msg_" + Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => b.toString(16).padStart(2, "0")).join("");
+    await env.DB.prepare("INSERT INTO shipsite_contact_messages (id, name, email, message, created_at, path, payload) VALUES (?, ?, ?, ?, ?, ?, ?)").bind(msgId, name, email, message.slice(0, 5000), now(), String(body?.path || new URL(request.url).pathname).slice(0, 200), payload).run();
     return json({ ok: true, stored: true }, 201);
   }
   if (path === "/api/_site/events") {
