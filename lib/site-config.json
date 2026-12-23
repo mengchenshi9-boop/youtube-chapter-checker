@@ -771,6 +771,7 @@
     }
   ],
   "footerNote": "YouTube Chapter Checker is an independent site run by its owner and is not affiliated with YouTube. Results are an aid; YouTube decides what appears on a video.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -778,5 +779,7 @@
       "google_sign_in"
     ]
   },
-  "attribution": false
+  "analyticsTags": {
+    "ga4": "G-K6EVFNR34F"
+  }
 }

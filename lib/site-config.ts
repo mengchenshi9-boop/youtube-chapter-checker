@@ -201,6 +201,10 @@ export type SiteConfig = {
   contactEmail?: string | null;
   /** Search Console HTML-meta content. The home page emits it; absent when the site has none. */
   googleSiteVerification?: string | null;
+  /** Measurement tags Shipsite keeps current: ga4 id, gtm id, clarity id, cloudflare beacon token, plausible { domain, src }. */
+  analyticsTags?: {
+    ga4?: string; gtm?: string; clarity?: string; cloudflare?: string; plausible?: { domain?: string; src?: string };
+  } | null;
 };
 
 export const siteConfig = rawSiteConfig as unknown as SiteConfig;
