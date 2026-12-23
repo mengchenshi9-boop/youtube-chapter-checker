@@ -26,6 +26,8 @@ p, li { text-wrap: pretty; line-height: 1.6; }
 .home-hero h1, .contact-hero h1 { color: #fff; font-size: var(--text-display, clamp(32px, 4.4vw, 56px)); line-height: 1.05; }
 .home-hero .ss-hero-intro, .home-hero p, .contact-hero .ss-hero-intro, .contact-hero p, .home-hero label, .contact-hero label { color: #e6edf0; }
 .home-hero .ss-hint, .contact-hero .ss-hint { color: #e6edf0; }
+/* The quiet second action sits on the deep ground: keep it readable there */
+.contact-hero .ss-hero-tool .ss-secondary, .contact-hero .ss-tool .ss-secondary { color: #fff; border-color: color-mix(in srgb, #fff 40%, transparent); }
 .home-tool-title { text-align: center; }
 .home-hero .ss-tool, .contact-hero .ss-tool { border-radius: var(--radius); border: 0; }
 .home-hero .ss-hero-intro { margin-block: 24px 0; max-width: 70ch; text-wrap: pretty; }

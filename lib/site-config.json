@@ -210,6 +210,17 @@
       "navLabel": "Timestamp Formatter",
       "lastModified": "2026-12-23",
       "canonical": "/youtube-timestamp-formatter/"
+    },
+    {
+      "path": "/youtube-chapters-not-working/",
+      "contentKey": "youtube-chapters-not-working",
+      "role": "guide",
+      "title": "YouTube Chapters Not Working? Fix Them Before You Publish",
+      "description": "Published but chapters not showing? Follow the checks in order: the 0:00 start, three chapters, ten-second gaps, then paste the list into the free checker.",
+      "index": true,
+      "navLabel": "Chapters not working",
+      "lastModified": "2026-12-23",
+      "canonical": "/youtube-chapters-not-working/"
     }
   ],
   "nav": [
@@ -224,6 +235,10 @@
     {
       "label": "Timestamp Formatter",
       "href": "/youtube-timestamp-formatter/"
+    },
+    {
+      "label": "Chapters not working",
+      "href": "/youtube-chapters-not-working/"
     }
   ],
   "navGroups": [],
@@ -756,6 +771,10 @@
         {
           "label": "Timestamp Formatter",
           "href": "/youtube-timestamp-formatter/"
+        },
+        {
+          "label": "Chapters not working",
+          "href": "/youtube-chapters-not-working/"
         }
       ]
     },

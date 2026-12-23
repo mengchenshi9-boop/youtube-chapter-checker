@@ -1,0 +1,120 @@
+{
+  "title": "YouTube Chapters Not Working? Fix Them Before You Publish",
+  "description": "Published but chapters not showing? Follow the checks in order: the 0:00 start, three chapters, ten-second gaps, then paste the list into the free checker.",
+  "h1": "YouTube Chapters Not Working? Check These in Order",
+  "heroText": "When chapters refuse to show, the cause is almost always in the pasted list itself, and the same few mistakes account for most cases. Work through the checks below in order, then paste your list into the [chapter checker](/) to see exactly which line breaks a rule and copy a corrected version.",
+  "ctas": [
+    {
+      "label": "Check my chapter list",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Timestamp format explained",
+      "href": "/youtube-timestamp-formatter/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "usual-causes",
+      "title": "The usual causes, in the order to check them",
+      "body": "Start at the top and stop when you find the fault. Each check below assumes the ones above it passed, so a fix at step one can save you from inspecting every line by hand.",
+      "items": [
+        {
+          "title": "1. The list does not start at 0:00",
+          "body": "The first timestamp must be exactly 0:00. A list that begins at 0:05 or 00:10 shows no chapters at all."
+        },
+        {
+          "title": "2. Fewer than three chapters",
+          "body": "YouTube needs at least three timestamps in the list. Two lines, however well formatted, produce nothing."
+        },
+        {
+          "title": "3. Out-of-order or too-short chapters",
+          "body": "Timestamps must run in ascending order, and each chapter must last at least 10 seconds. A slip here hides some chapters while others show."
+        },
+        {
+          "title": "4. The wrong place, or an unsaved change",
+          "body": "The list must sit in the video description in YouTube Studio, and the edit must actually be saved before it counts."
+        }
+      ]
+    },
+    {
+      "id": "nothing-shows",
+      "title": "Nothing shows at all",
+      "body": "When the player shows no chapter markers whatsoever, check the two conditions that gate the whole feature before looking at anything else. First, the very first timestamp in the list must be 0:00 — not 00:00, not 0:01. This single line is the most common reason a whole list fails, because it is easy to type an intro's real start time instead of zero. Second, count your lines: three chapters minimum. A podcast split into an intro and one main segment will never show chapters, however clean the formatting, so add at least a third timestamp before troubleshooting further. If both conditions hold and nothing appears yet, move to the next section: a rule further down the list can also silence everything."
+    },
+    {
+      "id": "some-show",
+      "title": "Some chapters show, others don't",
+      "body": "Partial chapters mean the list passed the basics but broke a rule further down. Two rules cause nearly every case. Timestamps must ascend: a line reading 12:30 placed after 15:00 is ignored from that point, so one misplaced line can hide everything after it even when the rest is perfect. And every chapter must run at least 10 seconds: a 30-second section split into three 8-second steps loses the short ones. Fix the order, and either lengthen the short steps or merge them into their neighbour, and the missing markers return. When you paste the list into the [checker](/), each broken line is reported individually with the reason, so you see the exact line to fix instead of comparing the whole list against the rules by eye."
+    },
+    {
+      "id": "list-looks-right",
+      "title": "The list looks right but still nothing",
+      "body": "If every line reads correctly, the fault is likely not in the text. Confirm the list lives in the video description — edited in YouTube Studio — and not only in a pinned comment, where it does not count. Then confirm the change was saved: an edit left unsaved, or made to a different video than the one you are watching, is a common miss. Give YouTube a moment to re-read the description after saving before concluding the list failed."
+    },
+    {
+      "id": "what-checker-cannot-see",
+      "title": "What the checker cannot see",
+      "body": "The checker works on the text you paste into it, in your browser. It does not watch the video, read your description from YouTube, or know whether your edit was saved. If your list checks out clean here and chapters still do not appear, the remaining causes — where the list was pasted, whether it saved, or how the live video behaves — sit on YouTube's side, and the checks in the section above are the ones left to make."
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example, from broken list to clean copy",
+      "body": "Here is a list with three separate faults, pasted into the checker as written:",
+      "items": [
+        {
+          "title": "The input",
+          "body": "0:15 Intro\n2:00 Setup\n2:05 Demo\n2:07 Q&A"
+        },
+        {
+          "title": "What the checker reports, line by line",
+          "body": "Line 1 is flagged: the list must start at 0:00, not 0:15. Line 3 is flagged: the chapter is only 5 seconds long. Line 4 is flagged: the chapter is only 2 seconds long. Line 2 passes, because nothing in it breaks a rule even though the lines around it do."
+        },
+        {
+          "title": "Why these three flags, and not others",
+          "body": "The order is fine — every timestamp is later than the one before — so no line is flagged for ordering. And there are four lines, so the three-chapter minimum passes. The checker reports only what actually breaks: the wrong start, and two chapters under ten seconds. That is the point of a line-by-line check: three faults, three flags, and clean lines left alone."
+        },
+        {
+          "title": "The corrected list, ready to copy",
+          "body": "0:00 Intro\n2:00 Setup\n2:05 Demo\n2:15 Q&A\nThe first line is reset to 0:00, and the last timestamp is moved forward so the Demo chapter lasts ten seconds. The checker offers the corrected version with one click to copy, and the same fix — nudge a timestamp forward, never back — is the right move whenever a chapter is too short. Moving a timestamp back would shorten the chapter before it and risk a new flag."
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Troubleshooting the fixes themselves",
+      "body": "Two situations trip people up after the first round of edits. The first is the ripple effect: when you move a timestamp forward to lengthen a chapter, the chapter that ends at that timestamp grows, but if you instead move one backward you can push the chapter before it under ten seconds. Re-run the list after every edit rather than assuming one fix closed the file. The second is the video's total length: an optional field in the checker lets you enter how long the video runs, and any timestamp past that length is flagged — a line pointing past the end of the video is a typo the rules alone would miss. Fix it the way you would fix any wrong timestamp: check the moment it should point to and correct the number."
+    },
+    {
+      "id": "hand-off-to-the-checker",
+      "title": "Now check your own list",
+      "body": "The [chapter checker](/) on the homepage takes the list exactly as you wrote it. Paste the lines, read the report — every broken line flagged with its reason — and copy the corrected version straight back into your description in YouTube Studio, then save. If your times are written in a long form such as 1:02:30, or you are unsure how the timestamp syntax works, the [timestamp format page](/youtube-timestamp-formatter/) explains HH:MM:SS and the rest of the format.",
+      "items": [
+        {
+          "title": "Paste",
+          "body": "Drop your chapter lines into the box as written, one per line. Nothing is uploaded; the check runs in your browser."
+        },
+        {
+          "title": "Read",
+          "body": "Each line passes or fails on its own, with the reason next to it, so you know exactly what to change."
+        },
+        {
+          "title": "Copy",
+          "body": "Take the corrected list, paste it into the video description, and save the edit before you check the player again."
+        }
+      ]
+    },
+    {
+      "id": "not-official",
+      "title": "An independent tool",
+      "body": "This is an independent site run by its owner, not affiliated with YouTube. The checker only checks and tidies the text you paste into it — it does not watch the video, read your channel, or generate chapter titles for you."
+    }
+  ],
+  "faq": [
+    {
+      "question": "My list passed the checker but chapters still don't show. What now?",
+      "answer": "The text is fine, so look at the two things the checker cannot see: confirm the list is in the video description rather than a comment, and confirm the edit was saved. If both are true, give YouTube a little time to re-read the description."
+    }
+  ]
+}

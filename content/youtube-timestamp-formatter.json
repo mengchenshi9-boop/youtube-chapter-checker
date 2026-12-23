@@ -64,7 +64,7 @@
         },
         {
           "title": "Check the player",
-          "body": "Open the video and look for chapter markers on the progress bar and the chapter list under the video. If they are missing, a line failed a rule."
+          "body": "Open the video and look for chapter markers on the progress bar and the chapter list under the video. If they are missing, a line failed a rule; the [chapters-not-working guide](/youtube-chapters-not-working/) lists the checks in order."
         }
       ]
     },
