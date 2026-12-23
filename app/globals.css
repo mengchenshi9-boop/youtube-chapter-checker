@@ -126,6 +126,7 @@ main, .ss-hero { --ss-measure: 62ch; }
 /* Phone: three text columns would squeeze each to a word a line; each rule reads as a titled block */
 @media (max-width: 640px) {
   .home-rules thead { display: none; }
+  .home-rules caption { display: block; caption-side: top; text-align: start; inline-size: 100%; }
   .home-rules, .home-rules tbody, .home-rules tr, .home-rules th, .home-rules td { display: block; }
   .home-rules tr { padding-block: 12px; border-bottom: 1px solid var(--border, #d9dfe3); }
   .home-rules tbody th { white-space: normal; }
