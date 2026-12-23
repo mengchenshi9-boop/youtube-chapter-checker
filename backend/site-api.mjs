@@ -421,10 +421,62 @@ async function route(request, env, url, path, method) {
   }
   if (path === "/api/_site/events") {
     if (method !== "POST") return err(405, "method_not_allowed");
-    return new Response(null, { status: 204 });
+    return storeEvent(request, env);
   }
   return err(404, "not_found");
 }
+// ---------- events (owner-accounts.md, Events) ----------
+// Only the Worker writes these names (its purchase rows, id "evs_"); a browser's
+// claim of a payment is refused and nothing is stored.
+const SERVER_ONLY_EVENTS = new Set(["purchase", "refund", "paid_task", "checkout_started", "checkout_completed", "checkout_expired", "payment_failed"]);
+const MAX_EVENTS_PER_MINUTE = 240;
+const MAX_PROP_CHARS = 160;
+
+// Clean the props the kit sent: short strings and numbers only, no text the
+// visitor typed, no query strings, no checkout references.
+function cleanProps(value) {
+  const out = {};
+  if (!value || typeof value !== "object" || Array.isArray(value)) return out;
+  for (const [key, item] of Object.entries(value).slice(0, 30)) {
+    if (!/^[a-z][a-z0-9_]{0,39}$/.test(key)) continue;
+    if (typeof item === "boolean" || (typeof item === "number" && Number.isFinite(item))) out[key] = item;
+    else if (typeof item === "string") {
+      const text = item.replace(/[?#].*$/, "").trim().slice(0, MAX_PROP_CHARS);
+      if (text) out[key] = text;
+    }
+  }
+  return out;
+}
+
+async function storeEvent(request, env) {
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return err(400, "invalid_json");
+  }
+  const name = typeof body?.name === "string" ? body.name : "";
+  if (SERVER_ONLY_EVENTS.has(name)) return err(400, "server_only_event");
+  if (!/^[a-z][a-z0-9_]{1,39}$/.test(name)) return err(400, "invalid_event_name");
+  const path = typeof body?.path === "string" && /^\/[^?#]*$/.test(body.path) ? body.path.slice(0, 200) : "/";
+  // Shipsite's own checks are stored, marked so the owner's counts skip them.
+  const props = cleanProps(body?.props);
+  if (request.headers.get("x-shipsite-probe") || request.headers.get("x-shipsite-qa-visit")) props.probe = 1;
+  if (env.SHIPSITE_ENVIRONMENT !== "production") props.test = true;
+  // Aggregate mode (owner-accounts.md): the visit id is never retained.
+  const sid = "";
+  if (!env.DB) return err(503, "database_missing");
+  // One visitor cannot flood the record.
+  const bucket = (request.headers.get("cf-connecting-ip") || "local") + ":events";
+  const hit = rateBucket.get(bucket);
+  if (hit && hit.reset > Date.now() && hit.count >= MAX_EVENTS_PER_MINUTE) return err(429, "rate_limited");
+  rateBucket.set(bucket, hit && hit.reset > Date.now() ? { count: hit.count + 1, reset: hit.reset } : { count: 1, reset: Date.now() + 60000 });
+  await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)")
+    .bind(id("evt"), name, path, JSON.stringify(props), new Date().toISOString(), sid)
+    .run();
+  return new Response(null, { status: 204 });
+}
+
 function routeUserId(s) {
   return s.userId;
 }
