@@ -90,6 +90,7 @@ export default function ChapterChecker({ t, id = "chapter-tool" }: Props) {
       data-capability="chapter-checker"
       data-operation="tool-spec"
       data-state={state}
+      data-ready={ready ? "" : undefined}
       data-error={state === "error" ? "too_few_lines" : undefined}
     >
       <SiteEvents />

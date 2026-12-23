@@ -55,7 +55,13 @@ p, li { text-wrap: pretty; line-height: 1.6; }
 .cc-quiet:active { transform: translateY(1px); }
 .cc-check:active:not([aria-disabled="true"]) { transform: translateY(2px); filter: brightness(0.92); }
 .cc-check:focus-visible { outline: 3px solid var(--deep); outline-offset: 3px; }
+/* Emphasis follows the step: before any lines, the file picker and the textarea are the strong elements and the
+   disabled check is a quiet outlined button; once lines are in, the check is the one filled, full-size action. */
 .cc-check[aria-disabled="true"] { opacity: 0.55; }
+.cc-tool:not([data-ready]) .cc-check { min-height: 44px; padding-inline: 14px; font-size: var(--step-0); background: transparent; color: var(--muted); box-shadow: inset 0 0 0 2px var(--field-line); opacity: 1; font-weight: 600; }
+.cc-tool:not([data-ready]) .cc-check:active { transform: none; filter: none; }
+.cc-tool:not([data-ready]) .cc-file { border-color: var(--deep); color: var(--deep); background: var(--surface-alt); font-weight: 700; }
+.cc-tool[data-ready] .cc-check { min-height: 56px; padding-inline: 28px; font-size: var(--step-1); font-weight: 700; }
 .cc-tool :is(textarea, input):hover { border-color: var(--deep); }
 .cc-tool :is(textarea, input):focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; border-color: var(--deep); }
 .cc-tool :is(textarea, input)[aria-invalid="true"] { border-color: var(--danger); }
