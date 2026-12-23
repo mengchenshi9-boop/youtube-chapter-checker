@@ -1,0 +1,63 @@
+{
+  "title": "Cancellation & Refund Policy | YouTube Chapter Checker",
+  "description": "How to cancel a YouTube Chapter Checker plan, what happens to the rest of a paid period, and how a refund request is handled.",
+  "h1": "Cancellation and Refund Policy",
+  "heroText": "A paid plan on YouTube Chapter Checker can be cancelled at any time, and a refund request is always read by the owner. This page says what happens in each case.",
+  "ctas": [
+    {
+      "label": "Cancel or request a refund",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "cancelling",
+      "title": "Cancelling a plan",
+      "body": "Write through the [contact page](/contact/) with the email address you paid with and the plan's name. Cancelled plans run to the end of the period you already paid for, whether that period is a month or a year, and nothing is charged after it.",
+      "items": [
+        {
+          "title": "What you keep",
+          "body": "The plan's features stay available until that end date."
+        },
+        {
+          "title": "A new customer's first month",
+          "body": "The first month at the introductory price counts as paid. Cancelling during it ends the plan when that month is over."
+        }
+      ]
+    },
+    {
+      "id": "refunds",
+      "title": "Requesting a refund",
+      "body": "There is no fixed refund window. Each request is decided on what happened, and a refund that is granted goes back to the card that was charged.",
+      "items": [
+        {
+          "title": "A charge you did not make",
+          "body": "A renewal you did not expect after cancelling, or a second charge for one plan, is refunded."
+        },
+        {
+          "title": "A paid feature that did not work",
+          "body": "If a feature you paid for never worked, it is put right or the charge is refunded."
+        },
+        {
+          "title": "A plan you stopped using",
+          "body": "A period you simply did not use may be refunded in part or not at all, depending on how much of it has passed."
+        }
+      ]
+    },
+    {
+      "id": "how-to-write",
+      "title": "What to include",
+      "body": "Send the email address used at checkout, the date and amount of the charge, and one line on what went wrong. A screenshot of the receipt helps and is not required. You receive an answer on the same address."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cancellation and Refund Policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "YouTube Chapter Checker"
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "title": "Terms of Service | YouTube Chapter Checker",
+  "description": "The terms for using YouTube Chapter Checker: what the tools do and do not promise, how paid plans renew, what you may not do, and who runs the site.",
+  "h1": "Terms of Service",
+  "heroText": "These terms cover every visit to YouTube Chapter Checker. Using a tool, creating an account or buying a plan means you accept them.",
+  "ctas": [
+    {
+      "label": "Ask a question about the terms",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "the-service",
+      "title": "The service",
+      "body": "The tools on this site format chapter lists, check them against YouTube's published chapter rules and generate drafts of chapter titles. YouTube owns the platform and decides what appears on a video, so this site does not promise that chapters will show or that a video will get more views.",
+      "items": [
+        {
+          "title": "Independent site",
+          "body": "YouTube Chapter Checker is an independent site run by its owner and is not affiliated with, endorsed by or sponsored by YouTube or Google. YouTube is a trademark of Google LLC."
+        },
+        {
+          "title": "Results are an aid",
+          "body": "A result is a prepared list to review. The rules of the platform that count are those in [YouTube's chapter help page](https://support.google.com/youtube/answer/9884579), which you should read for a decision that matters."
+        },
+        {
+          "title": "Your videos",
+          "body": "Add a chapter list only to videos you own or are allowed to edit."
+        }
+      ]
+    },
+    {
+      "id": "accounts-and-plans",
+      "title": "Accounts and paid plans",
+      "body": "Some features need an account, and the paid plans add batches and saved reports. The current plans and prices are on the [pricing page](/pricing/).",
+      "items": [
+        {
+          "title": "Renewal",
+          "body": "A monthly or yearly plan renews automatically at its price until it is cancelled. Cancellation and refunds are described on the [refund page](/refund/)."
+        },
+        {
+          "title": "Your account",
+          "body": "Keep your sign-in to yourself. You are responsible for what is done under it."
+        }
+      ]
+    },
+    {
+      "id": "acceptable-use",
+      "title": "What you may not do",
+      "body": "You may not use the site to break into it, overload it, resell its results as a service, or interfere with other people's use."
+    },
+    {
+      "id": "liability-and-changes",
+      "title": "Liability and changes",
+      "body": "The site is provided as it is. To the extent the law allows, the owner is not liable for losses that follow from using a result, such as a video that loses views or a chapter list that needs rewriting.",
+      "items": [
+        {
+          "title": "Paid features",
+          "body": "If you are charged for a feature that does not work, write through the contact page: it is put right or the charge is refunded."
+        },
+        {
+          "title": "Changes to these terms",
+          "body": "When these terms change, the new version is published on this page."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Terms of Service",
+    "publisher": {
+      "@type": "Organization",
+      "name": "YouTube Chapter Checker"
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "title": "Privacy Policy | YouTube Chapter Checker",
+  "description": "What YouTube Chapter Checker collects when you use its tools, sign in, pay or write a message, who receives it, and how to ask for it to be deleted.",
+  "h1": "Privacy Policy",
+  "heroText": "YouTube Chapter Checker collects only what it needs to show you a result, keep a paid plan running or answer a message. This page lists each kind of data, who receives it and how to ask about it.",
+  "ctas": [
+    {
+      "label": "Ask about your data",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-we-collect",
+      "title": "What is collected",
+      "body": "The data collected falls into five groups, each tied to something you do on this site.",
+      "items": [
+        {
+          "title": "Text you paste into a tool",
+          "body": "The list of times and titles or the video details you enter are used to produce the result you see."
+        },
+        {
+          "title": "Messages you send",
+          "body": "What you write through the contact form is kept so it can be read and answered."
+        },
+        {
+          "title": "Account details",
+          "body": "When you sign in, the sign-in provider shares your email address and a name so your plan can be recognised."
+        },
+        {
+          "title": "Purchase records",
+          "body": "The payment processor shares what was bought, when and for how much, so the plan can be activated and managed. Card details go to the processor and never to this site."
+        },
+        {
+          "title": "Saved reports",
+          "body": "Reports you save under a paid plan are stored with your account."
+        }
+      ]
+    },
+    {
+      "id": "analytics",
+      "title": "Analytics",
+      "body": "The site uses Microsoft Clarity to record sessions and draw heatmaps, which shows where a page confuses visitors. It captures how pages render and how people move, click and scroll, as [Microsoft describes in its Clarity documentation](https://learn.microsoft.com/en-us/clarity/faq).",
+      "items": [
+        {
+          "title": "What it is not used for",
+          "body": "Recordings are used to fix pages, not to build advertising profiles."
+        }
+      ]
+    },
+    {
+      "id": "who-receives",
+      "title": "Who receives it",
+      "body": "Three services handle data on this site's behalf: the sign-in provider, the payment processor and the analytics provider. Each processes it under its own terms, and this site does not sell or rent what it holds."
+    },
+    {
+      "id": "your-rights",
+      "title": "Your choices and rights",
+      "body": "You can ask what is held about you, ask for it to be corrected or deleted, or ask for a copy. Write through the [contact page](/contact/) with the email address you used to sign in or pay, so the request can be matched. Requests are answered within the period the law of your country sets."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Privacy Policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "YouTube Chapter Checker"
+    }
+  }
+}

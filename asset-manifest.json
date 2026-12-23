@@ -1,0 +1,10 @@
+{
+  "available": [
+    "/images/studio-phone.png",
+    "/images/vision-manifest.json",
+    "/images/entities/videos-per-batch.svg",
+    "/images/entities/saved-reports.svg",
+    "/images/entities/suits.svg"
+  ],
+  "missing": []
+}

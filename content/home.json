@@ -1,0 +1,126 @@
+{
+  "title": "YouTube Chapter Generator & Checker | YouTube Chapter Checker",
+  "description": "Paste the timestamp lines you wrote or got from a youtube chapter generator. See in seconds why your chapters won't show and copy a corrected list. Free, no sign-in.",
+  "h1": "YouTube Chapter Generator Checker",
+  "heroText": "Finished a draft by hand or with a youtube chapter generator? Paste the timestamp lines here. Within seconds each line is marked with what breaks YouTube's rules, and you get a corrected list to copy into your video description. It is free for one video at a time, needs no sign-in and runs in your browser.",
+  "ctas": [
+    {
+      "label": "Check my chapter lines",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See the paid plans",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "about",
+      "title": "What the checker does",
+      "body": "Paste the lines you drafted by hand or with a YouTube chapters generator. Each line is checked against the rules YouTube applies before it shows chapters. The checker runs in your browser, needs no sign-in and is free.",
+      "table": {
+        "caption": "YouTube's chapter rules and what the checker does with each",
+        "columns": [
+          "Rule",
+          "What goes wrong",
+          "What the checker does"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Starts at 00:00",
+              "A list that opens at 00:04 shows no chapters at all, however good the rest is.",
+              "Marks the line; the corrected list starts it at 00:00."
+            ]
+          },
+          {
+            "cells": [
+              "At least three chapters",
+              "With fewer than three titled timestamps, YouTube treats the description as plain text.",
+              "Tells you before you publish."
+            ]
+          },
+          {
+            "cells": [
+              "Always in ascending order",
+              "Each time must be later than the one above it. YouTube stops reading the list at a line that steps backwards.",
+              "Flags that line and every line after it."
+            ]
+          },
+          {
+            "cells": [
+              "Ten seconds per chapter",
+              "Two timestamps closer together than 10 seconds cannot both become chapters.",
+              "Flags the second and moves it 10 seconds after the previous start in the corrected list."
+            ]
+          },
+          {
+            "cells": [
+              "Times YouTube can read",
+              "Minutes and seconds (0:00 or 00:00), or hours, minutes and seconds (1:02:03).",
+              "Marks an unreadable line rather than silently skipping it."
+            ]
+          },
+          {
+            "cells": [
+              "Titles and the video's length",
+              "A timestamp with no title after it. With the length entered, a time past the end of the video.",
+              "Flags both."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-now",
+      "title": "Ready to check your list",
+      "body": "Paste your chapter lines above. You will see which lines pass, which fail and why, and get a corrected list to paste into your video's description."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://site.example/#app",
+        "name": "YouTube Chapter Checker",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any (web browser)",
+        "description": "Checks the chapter timestamp lines a creator wrote for a YouTube video and returns a corrected, ready-to-paste list.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    ]
+  },
+  "faq": [
+    {
+      "question": "What is a YouTube chapter?",
+      "answer": "A chapter is a titled timestamp in a video's description. When the list follows YouTube's format rules, the player shows the chapters on the progress bar and viewers can jump between them."
+    },
+    {
+      "question": "What are YouTube's requirements for chapters?",
+      "answer": "The first timestamp must be 00:00, there must be at least three chapters, each needs a title, the timestamps must be in ascending order, and each chapter must last [at least 10 seconds](https://support.google.com/youtube/answer/9884579), by YouTube's own rules."
+    },
+    {
+      "question": "How do I write a timestamp YouTube accepts?",
+      "answer": "Use minutes and seconds, such as 2:15, or hours, minutes and seconds, such as 1:02:15, followed by a space and the chapter title. The time and the title go on the same line."
+    },
+    {
+      "question": "Does the checker upload my video or my description?",
+      "answer": "No. The text you paste is checked in your browser on your device. Nothing is sent to a server and no account is needed."
+    },
+    {
+      "question": "Can I check a list made by a YouTube chapters generator?",
+      "answer": "Yes. Generators often start at the wrong time, order lines oddly or place chapters too close together. Paste their output and the checker marks each problem line."
+    },
+    {
+      "question": "Does the checker create chapters for me?",
+      "answer": "No. It checks the list you have and corrects the times it can. It does not invent titles or watch the video."
+    }
+  ]
+}
