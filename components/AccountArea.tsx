@@ -23,6 +23,7 @@
 // marker), so signing out never leaves a raw {"ok":true} page on screen; a fetch keeps the JSON answer.
 
 import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
+import { publishPlan } from "../lib/paid-plan";
 
 export type AccountUser = { email: string; name: string | null; picture: string | null };
 export type Account =
@@ -78,7 +79,7 @@ async function readAccount(): Promise<void> {
     try {
       const response = await fetch("/api/auth/me", { credentials: "same-origin", headers: { accept: "application/json" }, cache: "no-store" });
       const signedIn = response.ok ? accountOf(await response.json().catch(() => null)) : null;
-      if (signedIn) { publish({ status: "signed-in", ...signedIn }); return; }
+      if (signedIn) { publish({ status: "signed-in", ...signedIn }); publishPlan({ tier: signedIn.plan }); return; }
       if (response.status === 401) clearSessionHint();
     } catch { /* read as signed out */ }
   }
@@ -101,6 +102,7 @@ export async function signOut(): Promise<void> {
   await fetch("/api/auth/logout", { method: "POST", credentials: "same-origin", headers: { "x-requested-with": "fetch" } }).then((response) => response.body?.cancel()).catch(() => undefined);
   clearSessionHint();
   publish(await signedOutOptions());
+  publishPlan(null);
 }
 
 /** The visitor's account, read once per page load and shared by every caller (the header, the phone menu, a paywall). */

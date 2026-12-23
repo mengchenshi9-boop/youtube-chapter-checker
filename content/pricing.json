@@ -54,6 +54,15 @@
       ]
     },
     {
+      "id": "example",
+      "title": "See what a paid check finds",
+      "body": [
+        "This is a sample, not a customer result. The list below is the checker's own example; the verdicts beside it are what the checker prints for it today. Re-run it yourself: copy the list, open the [chapter checker](/) and press its example button, or paste the lines in.",
+        "The sample has one chapter under ten seconds, one that starts before the chapter above it, and no video length, so the last chapter's own length is reported as not checked. The checker names each one and gives a corrected list; it never hides an error behind that list. It checks the same way on the free plan, which stays $0.",
+        "A Pro batch takes up to 10 videos in one paste and keeps 30 saved reports under your account; Studio takes 40 and keeps 200. Paid plans are coming soon."
+      ]
+    },
+    {
       "id": "compare",
       "title": "What separates the plans",
       "body": "The plans differ in how many videos you can check at once and how many reports you keep.",
@@ -110,7 +119,7 @@
   "faq": [
     {
       "question": "How do I cancel my plan?",
-      "answer": "Cancel at any time from your account. The plan keeps working until the end of the period you already paid for and is not renewed after that."
+      "answer": "Cancel at any time: write through the [contact page](/contact/) with the email address you paid with and the plan's name. The plan keeps working until the end of the period you already paid for, whether that period is a month or a year, and nothing is charged after it."
     },
     {
       "question": "Who gets the $1 first month?",
@@ -122,7 +131,7 @@
     },
     {
       "question": "Can I get a refund?",
-      "answer": "Charges are handled under the policy on the [refund page](/refund/). If a payment looks wrong or a plan did not work for you, write through the [contact page](/contact/) with the plan name and the date of the charge."
+      "answer": "Charges are handled under the policy on the [refund page](/refund/). There is no fixed refund window: each request is decided on what happened, and a refund that is granted goes back to the card that was charged. If a payment looks wrong or a plan did not work for you, write through the [contact page](/contact/) with the plan name and the date of the charge."
     }
   ],
   "schema": {

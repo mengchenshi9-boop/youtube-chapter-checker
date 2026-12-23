@@ -3,14 +3,15 @@
 import { useMemo, useRef, useState } from "react";
 import { formatMessage, uiStringsFor } from "../../lib/ui-strings";
 import type { UiStrings } from "../../lib/ui-strings";
-import { checkChapters } from "../../lib/chapter-engine";
+import { CHAPTER_EXAMPLE, checkChapterLines } from "../../lib/chapter-sample";
+import { PaidReviewInvite } from "../PaidReviewInvite";
 import { PrimaryAction } from "../Layout";
 import { SiteEvents } from "../SiteEvents";
 
 type Props = { t: UiStrings; id?: string };
 
 const START_LINES = "00:00 Intro\n00:10 Gear\n00:20 The first question\n00:45 Questions\n1:30 Wrap up";
-const EXAMPLE = "00:00 Intro\n00:45 Gear\n00:52 The first question\n2:10 Questions\n1:30 Wrap up";
+
 
 /** The checker: one bounded frame; the chapter list goes in, the verdicts land right under the button. */
 export default function ChapterChecker({ t, id = "chapter-tool" }: Props) {
@@ -36,11 +37,7 @@ export default function ChapterChecker({ t, id = "chapter-tool" }: Props) {
 
   const result = useMemo(() => {
     if (!run || !ready) return null;
-    return checkChapters({ lines, duration }, {
-      notZero: t.reasonNotZero, order: t.reasonOrder, short: t.reasonShort,
-      unreadable: t.reasonUnreadable, beyond: t.reasonBeyond, noTitle: t.reasonNoTitle, few: t.fewMessage, none: t.noneMessage,
-      lastShort: (seconds: number) => formatMessage(t.reasonLastShort, { seconds }), lastUnverified: t.reasonLastUnverified, lastUnverifiedMessage: t.lastUnverifiedMessage,
-    });
+    return checkChapterLines(lines, duration, t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [run]);
 
@@ -123,7 +120,7 @@ export default function ChapterChecker({ t, id = "chapter-tool" }: Props) {
             }}
           />
         </label>
-        <button type="button" className="cc-quiet" data-shipsite-example data-demo-sample onClick={() => changeLines(EXAMPLE)}>{t.exampleButton}</button>
+        <button type="button" className="cc-quiet" data-shipsite-example data-demo-sample onClick={() => changeLines(CHAPTER_EXAMPLE)}>{t.exampleButton}</button>
         <button type="button" className="cc-quiet" onClick={() => { setLines(""); setDurationText(""); setRun(0); setFileError(""); }}>{t.clearButton}</button>
         {fileError ? <span className="cc-error" role="alert">{fileError}</span> : null}
       </div>
@@ -185,6 +182,7 @@ export default function ChapterChecker({ t, id = "chapter-tool" }: Props) {
             ))}
           </ol>
           {result.message ? <p className="cc-message">{result.message}</p> : null}
+          {state === "result" ? <PaidReviewInvite t={t} /> : null}
           {result.corrected.length >= 3 ? (
             <div className="cc-corrected">
               <h3 className="cc-sub">{t.correctedTitle}</h3>

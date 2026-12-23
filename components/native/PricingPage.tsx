@@ -1,14 +1,45 @@
 import { Plans, PlanCard, Section, Faq } from "../Layout";
+import { CHAPTER_EXAMPLE, checkChapterLines } from "../../lib/chapter-sample";
+import { SampleList } from "../SampleList";
+import { formatMessage } from "../../lib/ui-strings";
 import { SiteHeader, SiteFooter, type PageProps } from "../site/SiteChrome";
 import { renderCopy } from "@/lib/copy";
 import { uiStringsFor } from "../../lib/ui-strings";
+import type { UiStrings } from "../../lib/ui-strings";
+
+/** The sample run with the checker's own engine and strings: what the tool prints for CHAPTER_EXAMPLE, never a hand-written result. */
+function ExampleOutput({ t }: { t: UiStrings }) {
+  const result = checkChapterLines(CHAPTER_EXAMPLE, null, t);
+  return (
+    <div className="cc-result cc-example-output" data-example-output>
+      <p className="cc-summary"><strong>{formatMessage(t.linesPass, { pass: result.verdicts.filter((v) => v.ok).length, total: result.verdicts.length })}</strong></p>
+      <ol className="cc-verdicts">
+        {result.verdicts.map((v, i) => (
+          <li key={i} className={v.ok ? "ok" : "bad"}>
+            <span className="cc-raw">{v.raw}</span>
+            <span className="cc-tag">{v.ok ? t.verdictPass : t.verdictFix}</span>
+            {v.reasons.length ? <span className="cc-reasons">{v.reasons.join("; ")}.</span> : null}
+          </li>
+        ))}
+      </ol>
+      {result.message ? <p className="cc-message">{result.message}</p> : null}
+      {result.corrected.length >= 3 ? (
+        <div className="cc-corrected">
+          <h3 className="cc-sub">{t.correctedTitle}</h3>
+          <pre className="cc-fixed">{result.corrected.join("\n")}</pre>
+        </div>
+      ) : null}
+    </div>
+  );
+}
 
 export default function PricingPage({ route, content, config }: PageProps) {
   const t = uiStringsFor(config.language);
   const cards = content.sections.find((s) => s.id === "plans")?.items ?? [];
   const text = (title: string) => cards.find((c) => c.title === title)?.body ?? "";
+  const example = content.sections.find((s) => s.id === "example");
   const compare = content.sections.find((s) => s.id === "compare");
-  const rest = content.sections.filter((s) => s.id !== "plans" && s.id !== "compare");
+  const rest = content.sections.filter((s) => s.id !== "plans" && s.id !== "compare" && s.id !== "example");
   return (
     <>
       <a className="ss-skip" href="#plans">{t.skipLink}</a>
@@ -34,6 +65,12 @@ export default function PricingPage({ route, content, config }: PageProps) {
               action={<span className="ss-soon">{t.planSoon}</span>} />
           </Plans>
         </Section>
+        {example ? (
+          <Section id="example" title={example.title} aside={<ExampleOutput t={t} />}>
+            {(Array.isArray(example.body) ? example.body : [example.body]).map((p: string) => <p key={p}>{renderCopy(p)}</p>)}
+            <SampleList lines={CHAPTER_EXAMPLE} t={t} />
+          </Section>
+        ) : null}
         {compare?.table ? (
           <Section id="compare" title={compare.title}>
             <p>{renderCopy(compare.body)}</p>

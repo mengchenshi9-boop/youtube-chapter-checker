@@ -99,6 +99,10 @@ const primary = {
   contactInvalid: "Check the email address and the length of your message (up to 4,000 characters).",
   contactRateLimited: "Too many messages in an hour. Please try again later.",
   contactFailed: "Your message was not stored. Please try again later.",
+  // a paid plan's finished check
+  exampleOpen: "Open the checker with this sample",
+  reviewInvite: "Did this check help? Tell us how it went.",
+  reviewInviteLink: "Send feedback",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
