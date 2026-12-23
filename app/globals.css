@@ -44,7 +44,7 @@ p, li { text-wrap: pretty; line-height: 1.6; }
   .cc-tool:not(:has(> .cc-result)) > * { grid-column: 1 / -1; }
 }
 /* narrow screens: the label column of a comparison table keeps its words readable */
-.ss-scroll table :is(th, td):first-child { min-inline-size: 8.5rem; }
+.ss-scroll table :is(th, td) { min-inline-size: 8.5rem; }
 .cc-tool > :first-child { margin-block-start: 0; }
 .cc-tool > :last-child { margin-block-end: 0; }
 .cc-tool :is(summary, .ss-secondary, .cc-file):hover { color: var(--accent); border-color: var(--accent); }
