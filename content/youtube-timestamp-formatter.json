@@ -17,32 +17,45 @@
       "body": "Every chapter is one line in the description, and every line follows the same pattern: the timestamp first, then a space, then the chapter name. For a video under an hour, write minutes and seconds (0:00 Intro). For a video an hour or longer, add the hours (1:02:15 Q&A starts)."
     },
     {
-      "id": "chapter-rules",
-      "title": "YouTube's chapter rules",
-      "body": "Format alone is not enough. YouTube only shows chapters when the whole list satisfies these rules, which were last checked against [YouTube's official help page](https://support.google.com/youtube/answer/9884579) in June 2025.",
-      "items": [
-        {
-          "title": "At least three timestamps",
-          "body": "A list with one or two lines is treated as plain description text, not chapters."
-        },
-        {
-          "title": "The first timestamp is 0:00",
-          "body": "The list must start at the very beginning of the video."
-        },
-        {
-          "title": "Ascending order",
-          "body": "Each timestamp is later than the one above it."
-        },
-        {
-          "title": "Each chapter at least 10 seconds long",
-          "body": "Count the gap between a timestamp and the next one, and from the last timestamp to the end of the video."
-        }
-      ]
+      "id": "timestamp-format",
+      "title": "The YouTube timestamp format, way by way",
+      "body": "There are only three ways to write a time that YouTube reads as a chapter, and the formatter on this page reads the same three. The rules below follow [YouTube's official help page](https://support.google.com/youtube/answer/9884579).",
+      "table": {
+        "caption": "Each accepted way of writing a timestamp and what the checker returns for it",
+        "columns": [
+          "How you write the line",
+          "How YouTube reads the time",
+          "What the checker returns"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "0:00 Intro",
+              "Minutes and seconds: zero minutes, zero seconds.",
+              "Accepted as written. The corrected list prints it as 00:00 Intro."
+            ]
+          },
+          {
+            "cells": [
+              "00:30 Demo",
+              "Also minutes and seconds: the leading zero on the minutes is optional.",
+              "Accepted. Written the same way in the corrected list."
+            ]
+          },
+          {
+            "cells": [
+              "1:02:03 Q&A",
+              "Hours, minutes and seconds: one hour, two minutes, three seconds.",
+              "Accepted, and kept with its hours. Only a video an hour or longer needs this form."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "worked-example",
-      "title": "A worked example on a 10-minute video",
-      "body": "Here is a complete four-chapter list for a video that runs 10:00:\n\n0:00 Intro\n1:30 The problem\n4:45 The fix\n9:45 Wrap-up\n\nThe part people miss is the last chapter. The video ends at 10:00 and the last timestamp is 9:45, so the final chapter runs 15 seconds, which clears the 10-second minimum. Had the last line been 9:55, the final chapter would be only 5 seconds and the whole list would fail."
+      "title": "A messy list, before and after",
+      "body": "Here is a description as it often looks after an upload, with the styles mixed:\n\n0:00 intro\n1:02:03 the problem\n4:45 The fix\n9:45 wrap-up\n\nPasted into the formatter above, this is what comes back:\n\n0:00 Intro\n1:02:03 The problem\n4:45 The fix\n9:45 Wrap-up\n\nOn a video that runs 10:00, all four lines pass: the times were already written in a readable form, 0:00 opens the list, and the last chapter runs 15 seconds. The formatter's job here is tidying: every title starts with a capital letter, so the chapter names read evenly. A line that puts the time after its title (Intro 0:00) is not a timestamp to YouTube; write it as 0:00 Intro, and the checker marks it until you do."
     },
     {
       "id": "what-a-generator-does",
@@ -70,8 +83,8 @@
     },
     {
       "id": "check-your-list",
-      "title": "Check the finished list",
-      "body": "Before you publish, paste the finished list into the [chapter checker on the home page](/). It validates every rule above line by line, and when you enter the video's total duration it also checks the last chapter's length against the end of the video, the failure the example above shows. This site is not affiliated with YouTube, and all checking runs in your browser with nothing uploaded. Since the tool is free and no plan is sold, there is nothing to charge back; the [refund page](/refund/) explains how that applies to anything you might ever pay for here. When your list is formatted, run it through the checker on this page's home tool: check your chapters."
+      "title": "Copy the list into your description",
+      "body": "Once every line is in the format above, paste the list into the video description, on its own lines, and YouTube shows the chapters as soon as it has three timestamps that start at 0:00. Before you publish, run it through the [free chapter checker on the home page](/): it tests the list against YouTube's chapter rules, including the last chapter's length when you enter the video's total length, and gives back a corrected list to copy. It is free, needs no account, and runs in your browser with nothing uploaded. This site is not affiliated with YouTube. Since the tool is free and no plan is sold, there is nothing to charge back; the [refund page](/refund/) explains how that applies to anything you might ever pay for here."
     }
   ]
 }

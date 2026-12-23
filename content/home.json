@@ -60,7 +60,7 @@
             "cells": [
               "Times YouTube can read",
               "Minutes and seconds (0:00 or 00:00), or hours, minutes and seconds (1:02:03).",
-              "Marks an unreadable line rather than silently skipping it."
+              "Marks an unreadable line rather than silently skipping it. The [YouTube timestamp format](/youtube-timestamp-formatter) page shows each accepted way of writing a time."
             ]
           },
           {
