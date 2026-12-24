@@ -221,6 +221,17 @@
       "navLabel": "Chapters not working",
       "lastModified": "2026-12-23",
       "canonical": "/youtube-chapters-not-working/"
+    },
+    {
+      "path": "/youtube-timestamp-format/",
+      "contentKey": "youtube-timestamp-format",
+      "role": "guide",
+      "title": "YouTube Timestamp Format: How to Write Chapter Times",
+      "description": "The exact format YouTube needs for chapter timestamps: HH:MM:SS, 0:00 start, 10-second minimum, plus correct and incorrect examples you can copy and check.",
+      "index": true,
+      "navLabel": "Timestamp format",
+      "lastModified": "2026-12-24",
+      "canonical": "/youtube-timestamp-format/"
     }
   ],
   "nav": [
@@ -239,6 +250,10 @@
     {
       "label": "Chapters not working",
       "href": "/youtube-chapters-not-working/"
+    },
+    {
+      "label": "Timestamp format",
+      "href": "/youtube-timestamp-format/"
     }
   ],
   "navGroups": [],
@@ -775,6 +790,10 @@
         {
           "label": "Chapters not working",
           "href": "/youtube-chapters-not-working/"
+        },
+        {
+          "label": "Timestamp format",
+          "href": "/youtube-timestamp-format/"
         }
       ]
     },
@@ -819,5 +838,6 @@
   },
   "analyticsTags": {
     "ga4": "G-K6EVFNR34F"
-  }
+  },
+  "googleSiteVerification": "j8t5ABS_l9K9x-pMo-Ov2EqVO4ubo5kzqg44fu2TrPU"
 }

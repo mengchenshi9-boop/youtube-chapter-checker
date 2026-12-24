@@ -71,7 +71,7 @@
     {
       "id": "check-your-list",
       "title": "Check the finished list",
-      "body": "Before you publish, paste the finished list into the [chapter checker on the home page](/). It validates every rule above line by line, and when you enter the video's total duration it also checks the last chapter's length against the end of the video, the failure the example above shows. This site is not affiliated with YouTube, and all checking runs in your browser with nothing uploaded. Since the tool is free and no plan is sold, there is nothing to charge back; the [refund page](/refund/) explains how that applies to anything you might ever pay for here. When your list is formatted, run it through the checker on this page's home tool: check your chapters."
+      "body": "Before you publish, paste the finished list into the [chapter checker on the home page](/). It validates every rule above line by line, and when you enter the video's total duration it also checks the last chapter's length against the end of the video, the failure the example above shows. For the rules behind every line in full — the 0:00 start, the 10-second minimum, and the hour-long `HH:MM:SS` form — the [timestamp format guide](/youtube-timestamp-format/) covers them with correct and incorrect examples. This site is not affiliated with YouTube, and all checking runs in your browser with nothing uploaded. Since the tool is free and no plan is sold, there is nothing to charge back; the [refund page](/refund/) explains how that applies to anything you might ever pay for here. When your list is formatted, run it through the checker on this page's home tool: check your chapters."
     }
   ]
 }
