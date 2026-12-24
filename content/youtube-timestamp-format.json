@@ -1,0 +1,158 @@
+{
+  "title": "YouTube Timestamp Format: How to Write Chapter Times",
+  "description": "The exact format YouTube needs for chapter timestamps: HH:MM:SS, 0:00 start, 10-second minimum, plus correct and incorrect examples you can copy and check.",
+  "h1": "YouTube Timestamp Format: How to Write Chapter Times Correctly",
+  "heroText": "A YouTube chapter timestamp is a time, a space, and a title, written one per line in the video description in ascending order: `0:00 Intro`. The time can be M:SS for videos under an hour and HH:MM:SS for longer ones — but the list only works if it starts at 0:00, has at least three chapters, and every chapter runs at least 10 seconds. This page shows the format, the rules, and the mistakes that break it, then hands you to the [chapter checker](/) to validate your own list before you paste it into YouTube Studio.",
+  "ctas": [
+    {
+      "label": "Check my chapter list",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Clean up messy times",
+      "href": "/youtube-timestamp-formatter/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "the-format",
+      "title": "The format, line by line",
+      "body": "Each chapter is one line in the video description. The line has exactly two parts: a timestamp, then a single space, then the chapter title. Nothing else belongs on the line — no bullet, no dash between the time and the title, no numbering. For a video under an hour, write M:SS; for an hour or more, write HH:MM:SS. YouTube reads the lines in the order you place them, so they must run from earliest to latest, top to bottom.",
+      "items": [
+        {
+          "title": "M:SS — videos under an hour",
+          "body": "0:00 Welcome\n1:30 What we're building\n5:45 Step one\n9:20 Wrap-up"
+        },
+        {
+          "title": "HH:MM:SS — videos an hour or longer",
+          "body": "0:00 Cold open\n12:05 Guest introduction\n1:04:30 Main segment\n1:22:10 Questions"
+        }
+      ]
+    },
+    {
+      "id": "the-rules",
+      "title": "The three rules that make the format work",
+      "body": "The syntax above is only half the story. YouTube applies three rules to the whole list, and breaking any one of them can hide some or all of your chapters:",
+      "items": [
+        {
+          "title": "The first chapter starts at 0:00",
+          "body": "Not 0:01, not the moment your intro actually begins — exactly 0:00. This is the most common single reason an entire list shows no chapters."
+        },
+        {
+          "title": "At least three chapters",
+          "body": "Two well-formatted lines produce nothing. If your video has only two natural sections, split one of them to get to three."
+        },
+        {
+          "title": "Every chapter is at least 10 seconds long",
+          "body": "The gap between one timestamp and the next must be 10 seconds or more. A quick 5-second transition marker gets dropped, and everything after it can be affected."
+        }
+      ]
+    },
+    {
+      "id": "correct-example",
+      "title": "A correct list you can copy",
+      "body": "Here is a list that passes all three rules — start at 0:00, four chapters, every gap over 10 seconds, ascending order, one space between time and title:",
+      "items": [
+        {
+          "title": "Correct",
+          "body": "0:00 Intro\n0:45 Why chapters matter\n2:10 Writing the times\n4:00 Checking the list\n5:30 Final tips"
+        },
+        {
+          "title": "Why it passes",
+          "body": "The first line is 0:00. There are five lines, so the three-chapter minimum is met. Every chapter lasts longer than 10 seconds (the shortest, 0:45 to 2:10, runs a minute and a half). The times ascend from top to bottom, and each line is time, space, title — nothing more."
+        }
+      ]
+    },
+    {
+      "id": "broken-example",
+      "title": "A broken list, and what is wrong with each line",
+      "body": "The same chapters, written badly. Each line here fails for a different reason — the kind of mistakes that are easy to make and easy to miss by eye:",
+      "items": [
+        {
+          "title": "Broken",
+          "body": "0:15 Intro\n0:0:45 Why chapters matter\n2:10 - Writing the times\n2:12 Checking the list\n5:30, Final tips"
+        },
+        {
+          "title": "What is wrong",
+          "body": "Line 1 starts at 0:15 instead of 0:00, so the whole list can fail. Line 2 uses 0:0:45 — three segments where the minutes segment is malformed; it should read 0:45. Line 3 puts a dash between the time and the title; the separator is a plain space. Line 4 breaks the 10-second rule: it is only two seconds after the previous timestamp. Line 5 puts a comma where the space should be. None of these lines says so itself — the list just quietly produces no chapters."
+        },
+        {
+          "title": "Fixed",
+          "body": "0:00 Intro\n0:45 Why chapters matter\n2:10 Writing the times\n2:25 Checking the list\n5:30 Final tips\nThe start is reset to 0:00, the malformed time rewritten, the dash and comma removed, and the fourth timestamp nudged forward so the chapter before it clears 10 seconds."
+        }
+      ]
+    },
+    {
+      "id": "common-mistakes",
+      "title": "The mistakes people make most",
+      "body": "Almost every list that fails does so for one of a handful of reasons. If yours is not showing, look here first:",
+      "items": [
+        {
+          "title": "Missing the 0:00 start",
+          "body": "Typing your intro's real start time — 0:05, 0:12 — instead of 0:00. The fix costs you nothing: 0:00 labels the chapter that covers the very beginning of the video."
+        },
+        {
+          "title": "Malformed times",
+          "body": "Extra colons and zero-padded segments like 0:0:30 or 00:00:5. Write M:SS under an hour (0:30) and HH:MM:SS over it (1:00:30). If your draft times are messy, the [timestamp formatter](/youtube-timestamp-formatter/) tidies them into the right shape before you check the list."
+        },
+        {
+          "title": "Wrong separator between time and title",
+          "body": "A single space is the separator. Commas (5:30, Tips), dashes (5:30 - Tips), and tabs can stop YouTube reading the line as a chapter at all."
+        }
+      ]
+    },
+    {
+      "id": "where-the-list-lives",
+      "title": "Timestamps in comments don't create chapters",
+      "body": "A well-formatted list in a comment — even a pinned one — does nothing. Linked timestamps in comments are clickable for viewers, but chapters are built only from the list in the video description, edited in YouTube Studio. If your chapters are not showing and your list lives in a comment, move it to the description and save the edit; that alone often fixes everything."
+    },
+    {
+      "id": "worked-example",
+      "title": "From draft to checked list",
+      "body": "Say you drafted your times while editing and they look like this: `0:05 Intro`, `1:00 Setup`, `1:05 Demo`, `2:00 Q&A`. Paste it into the [chapter checker](/) on the homepage and it reports the faults line by line: the list must start at 0:00, not 0:05, and the Demo chapter runs only 5 seconds, under the minimum. The order is fine — every time is later than the one before — so no line is flagged for ordering, and four lines clear the three-chapter minimum. The checker then offers a corrected version to copy in one click:",
+      "items": [
+        {
+          "title": "Checked output",
+          "body": "0:00 Intro\n1:00 Setup\n1:05 Demo\n2:10 Q&A\nThe start is reset and the last timestamp moved forward so Demo lasts ten seconds. Nudge times forward, never back — moving one backward can push the chapter before it under 10 seconds and trade one flag for another."
+        }
+      ]
+    },
+    {
+      "id": "check-yours",
+      "title": "Now write yours and check it",
+      "body": "Write your list in the description in YouTube Studio, one line per chapter, then paste the same lines into the [chapter checker](/) before you save. Every broken line comes back with its reason, and a corrected copy is one click away. Messy draft times go through the [timestamp formatter](/youtube-timestamp-formatter/) first. The whole thing runs in your browser on your phone — nothing to install, no account, and nothing is uploaded."
+    },
+    {
+      "id": "independent",
+      "title": "An independent tool",
+      "body": "This is an independent site, not affiliated with YouTube. The checker reads only the text you paste into it — it does not watch your video or read your channel."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I have to write M:SS, or is 0:00:00 also fine?",
+      "answer": "Under an hour, M:SS is the form shown here; for videos an hour or longer, use HH:MM:SS. What matters is that the time is well-formed and followed by a space and the title. If you are unsure which shape your times are in, the checker flags malformed lines when you paste the list."
+    },
+    {
+      "question": "Do the chapters have to be in order in the description?",
+      "answer": "Yes. Timestamps must ascend from top to bottom. A line placed after a later time is a broken list — fix the order rather than relying on YouTube to sort it."
+    },
+    {
+      "question": "What happens if a chapter is under 10 seconds?",
+      "answer": "That chapter breaks the minimum-length rule and the list fails its check. Either lengthen the chapter by moving the next timestamp forward, or merge it into the chapter before it. Never move a timestamp backward — that shortens the neighbouring chapter instead."
+    },
+    {
+      "question": "My list is formatted correctly and still no chapters show. Why?",
+      "answer": "Confirm the list is actually in the video description in YouTube Studio — not a comment, even a pinned one — and that you saved the edit. If the list checks clean in the checker, the remaining causes live on YouTube's side: where the list sits and whether the save went through."
+    },
+    {
+      "question": "Can I use a bulleted list or number each chapter line?",
+      "answer": "No. Each line should be exactly a timestamp, a space, and the title. Bullets, dashes before the time, and numbering add characters YouTube does not expect on a chapter line."
+    },
+    {
+      "question": "Does the checker watch my video or read my description from YouTube?",
+      "answer": "No. It only checks and corrects the text you paste into it, in your browser. It cannot see the live video, your channel, or whether your edit was saved."
+    }
+  ]
+}
