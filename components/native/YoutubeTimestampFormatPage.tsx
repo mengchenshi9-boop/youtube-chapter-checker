@@ -55,6 +55,7 @@ export default function YoutubeTimestampFormatPage({ route, content, config }: P
             ) : null}
           </Section>
         ))}
+        <p className="ss-read-next">Read next: <a href="/how-to-add-chapters-to-youtube/">How to Add Chapters to a YouTube Video</a> — the full publish workflow, from the first timestamp to the published description.</p>
         {content.faq?.length ? <Section id="faq" title={t.faqTitle}><Faq items={content.faq} /></Section> : null}
       </main>
       <SiteFooter route={route} config={config} />
