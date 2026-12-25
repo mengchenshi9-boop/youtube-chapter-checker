@@ -232,6 +232,17 @@
       "navLabel": "Timestamp format",
       "lastModified": "2026-12-24",
       "canonical": "/youtube-timestamp-format/"
+    },
+    {
+      "path": "/how-to-add-chapters-to-youtube/",
+      "contentKey": "how-to-add-chapters-to-youtube",
+      "role": "guide",
+      "title": "How to Add Chapters to a YouTube Video (Step by Step)",
+      "description": "Step-by-step: write timestamp lines in your video description, follow YouTube's chapter rules, and check your draft before you publish.",
+      "index": true,
+      "navLabel": "Add Chapters Guide",
+      "lastModified": "2026-12-25",
+      "canonical": "/how-to-add-chapters-to-youtube/"
     }
   ],
   "nav": [
@@ -254,6 +265,10 @@
     {
       "label": "Timestamp format",
       "href": "/youtube-timestamp-format/"
+    },
+    {
+      "label": "Add Chapters Guide",
+      "href": "/how-to-add-chapters-to-youtube/"
     }
   ],
   "navGroups": [],

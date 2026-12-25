@@ -14,6 +14,7 @@ import TermsPage from "./TermsPage";
 import TimestampFormatterPage from "./TimestampFormatterPage";
 import ChaptersNotWorkingPage from "./ChaptersNotWorkingPage";
 import YoutubeTimestampFormatPage from "./YoutubeTimestampFormatPage";
+import HowToAddChaptersPage from "./HowToAddChaptersPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -36,5 +37,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/youtube-timestamp-formatter/": TimestampFormatterPage,
   "/youtube-chapters-not-working/": ChaptersNotWorkingPage,
   "/youtube-timestamp-format/": YoutubeTimestampFormatPage,
+  "/how-to-add-chapters-to-youtube/": HowToAddChaptersPage,
 };
 
