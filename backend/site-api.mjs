@@ -421,6 +421,35 @@ async function route(request, env, url, path, method) {
   }
   if (path === "/api/_site/events") {
     if (method !== "POST") return err(405, "method_not_allowed");
+    const body = await readJson(request);
+    const items = Array.isArray(body?.events) ? body.events : [body];
+    if (!items.length || items.length > 20) return err(422, "invalid_events");
+    // Per-visitor rate limit (kit retries and bursts); QA visits carry their own header.
+    const visit = request.headers.get("x-shipsite-qa-visit") || request.headers.get("CF-Connecting-IP") || "unknown";
+    const minuteKey = "e" + Math.floor(now() / 60000) + visit;
+    const hits = (rateBucket.get(minuteKey) || 0) + items.length;
+    rateBucket.set(minuteKey, hits);
+    if (hits > 120) return err(429, "too_many_events");
+    // Server-only names are written by billing code, never accepted from a visitor.
+    const serverOnly = new Set(["purchase", "refund", "paid_task", "checkout_started", "checkout_completed", "checkout_expired", "payment_failed", "checkout_error"]);
+    const probe = request.headers.get("x-shipsite-probe") !== null || request.headers.get("x-shipsite-qa-visit") !== null;
+    const rows = [];
+    for (const item of items) {
+      const name = String(item?.name || "");
+      if (!/^[a-z][a-z0-9_]{1,39}$/.test(name)) return err(422, "invalid_name");
+      if (serverOnly.has(name)) return err(400, "server_only_event");
+      const raw = item?.props && typeof item.props === "object" && !Array.isArray(item.props) ? item.props : {};
+      const props = {};
+      for (const [k, v] of Object.entries(raw).slice(0, 20)) {
+        if (typeof v === "string" || typeof v === "number" || typeof v === "boolean") props[String(k).slice(0, 40)] = v;
+      }
+      if (probe) props.probe = 1;
+      const id = "evt_" + Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => b.toString(16).padStart(2, "0")).join("");
+      const sid = typeof item?.sid === "string" ? item.sid.slice(0, 64) : "";
+      rows.push({ id, name, path: String(item?.path || new URL(request.url).pathname).slice(0, 200), props: JSON.stringify(props), sid });
+    }
+    if (!env.DB) return err(503, "database_missing");
+    await env.DB.batch(rows.map((r) => env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)").bind(r.id, r.name, r.path, r.props, new Date().toISOString(), r.sid)));
     return new Response(null, { status: 204 });
   }
   return err(404, "not_found");
