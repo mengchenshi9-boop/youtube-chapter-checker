@@ -16,126 +16,108 @@
   ],
   "sections": [
     {
+      "body": "A chapter is a named section of your video. Viewers see the names as they scrub along the progress bar, and can jump straight to a segment by clicking it. Chapters are not a separate editor or a per-video setting: they come entirely from text you type. The text is a short block of lines, one per chapter, each line made of a timestamp and a title — 0:00 Intro, 2:00 Setup, and so on. That block lives in the video's description, which you edit through YouTube Studio. A pinned comment or a community post does not count; the list has to be in the description itself.",
       "id": "what-chapters-are",
-      "title": "What chapters are, and where the lines live",
-      "body": "A chapter is a named section of your video. Viewers see the names as they scrub along the progress bar, and can jump straight to a segment by clicking it. Chapters are not a separate editor or a per-video setting: they come entirely from text you type. The text is a short block of lines, one per chapter, each line made of a timestamp and a title — 0:00 Intro, 2:00 Setup, and so on. That block lives in the video's description, which you edit through YouTube Studio. A pinned comment or a community post does not count; the list has to be in the description itself."
+      "title": "What chapters are, and where the lines live"
     },
     {
-      "id": "step-by-step",
-      "title": "Adding chapters, step by step",
       "body": "The whole job is four moves in YouTube Studio. Nothing else is needed — no extensions, no uploads, no settings to change.",
+      "id": "step-by-step",
       "items": [
         {
-          "title": "1. Open YouTube Studio",
-          "body": "Go to studio.youtube.com and sign in with the channel that owns the video. Open Content, then click the video you want to chapter. This works for videos already published and for drafts awaiting release."
+          "body": "Go to studio.youtube.com and sign in with the channel that owns the video. Open Content, then click the video you want to chapter. This works for videos already published and for drafts awaiting release.",
+          "title": "1. Open YouTube Studio"
         },
         {
-          "title": "2. Open the description",
-          "body": "On the video's Details page, find the Description box. Scroll to wherever you want the chapter block — most creators put it below the intro paragraph, where readers will spot it. You can add it to a published video at any time; the chapters appear once the change is saved."
+          "body": "On the video's Details page, find the Description box. Scroll to wherever you want the chapter block — most creators put it below the intro paragraph, where readers will spot it. You can add it to a published video at any time; the chapters appear once the change is saved.",
+          "title": "2. Open the description"
         },
         {
-          "title": "3. Write one timestamp line per chapter",
-          "body": "Type one line per chapter: the time the chapter starts, a space, then the chapter's title. The first line must start at 0:00, and you need at least three lines total. The exact format and rules are in the next section — read them once before writing, and most lists come out right first try."
+          "body": "Type one line per chapter: the time the chapter starts, a space, then the chapter's title. The first line must start at 0:00, and you need at least three lines total. The exact rules each line must follow are in the next section.",
+          "title": "3. Write one timestamp line per chapter"
         },
         {
-          "title": "4. Save",
-          "body": "Click Save in the top right. The edit takes effect on the watch page shortly after; if the chapter bar doesn't appear right away, give it a moment before assuming something is wrong."
+          "body": "Click Save in the top right. The edit takes effect on the watch page shortly after; if the chapter bar doesn't appear right away, give it a moment before assuming something is wrong.",
+          "title": "4. Save"
         }
-      ]
+      ],
+      "title": "Adding chapters, step by step"
     },
     {
+      "body": "Four rules must all hold or YouTube shows no chapters at all: the first timestamp is 0:00; there are at least three lines, each starting later than the one before; every chapter runs at least ten seconds; and each line is MM:SS or HH:MM:SS, then a single space, then the title. The timestamp format page covers the full syntax, including edge cases like 1:02:30.",
       "id": "format-and-rules",
-      "title": "The format each line must follow",
-      "body": "YouTube reads your description looking for lines that match its chapter pattern, and applies a handful of rules to the whole list. All of them must hold, or the chapters don't show at all:",
-      "items": [
-        {
-          "title": "Start at 0:00",
-          "body": "The very first timestamp must be 0:00. Starting at your intro's real start time — say 0:12 — silences the whole feature."
-        },
-        {
-          "title": "At least three chapters, in ascending order",
-          "body": "Two lines are not enough, and each timestamp must come later than the one before it. One out-of-order line hides the chapters after it."
-        },
-        {
-          "title": "Each chapter at least 10 seconds",
-          "body": "Every gap between one timestamp and the next must be ten seconds or more. Very short segments are dropped."
-        },
-        {
-          "title": "MM:SS or HH:MM:SS, then a space, then the title",
-          "body": "Short videos use MM:SS (2:30); anything over an hour uses HH:MM:SS (1:02:30). The time comes first, then a single space, then the chapter title. If you're unsure how the syntax behaves in an edge case, the timestamp format page covers the full rules."
-        }
-      ]
+      "title": "The format each line must follow"
     },
     {
+      "body": "This example is generic — not tied to any particular video — but it's exactly the shape a working list takes:\n\n0:00 Intro\n1:20 Why chapters matter\n4:05 Writing the lines\n7:40 Checking before you publish\n\nEach line is a timestamp, a space, a title. The list starts at 0:00, the timestamps ascend, there are four chapters (above the three-chapter minimum), and every gap between them is longer than ten seconds. Paste this shape into your description with your own times and titles, and the chapter bar appears.",
       "id": "example",
-      "title": "An example of a compliant chapter list",
-      "body": "This example is generic — not tied to any particular video — but it's exactly the shape a working list takes:\n\n0:00 Intro\n1:20 Why chapters matter\n4:05 Writing the lines\n7:40 Checking before you publish\n\nEach line is a timestamp, a space, a title. The list starts at 0:00, the timestamps ascend, there are four chapters (above the three-chapter minimum), and every gap between them is longer than ten seconds. Paste this shape into your description with your own times and titles, and the chapter bar appears. That's the whole format — anything that deviates from it is where trouble starts."
+      "title": "An example of a compliant chapter list"
     },
     {
-      "id": "common-mistakes",
-      "title": "Mistakes that stop chapters from showing",
       "body": "When a list fails, it's nearly always one of a handful of faults — and each one has the same symptom: no chapters, or chapters missing from a point onward. Check your draft against this list before saving:",
+      "id": "common-mistakes",
       "items": [
         {
-          "title": "Missing 0:00",
-          "body": "The first line points somewhere other than the start of the video. Reset it to 0:00 and the rest of the list usually works unchanged."
+          "body": "The first line points somewhere other than the start of the video. Reset it to 0:00 and the rest of the list usually works unchanged.",
+          "title": "Missing 0:00"
         },
         {
-          "title": "Fewer than three lines",
-          "body": "A two-line list produces nothing, however well formatted. Add a third chapter or drop the feature for that video."
+          "body": "A two-line list produces nothing, however well formatted. Add a third chapter or drop the feature for that video.",
+          "title": "Fewer than three lines"
         },
         {
-          "title": "Out-of-order times",
-          "body": "A line placed before an earlier timestamp breaks the sequence. Sort the lines by time."
+          "body": "A line placed before an earlier timestamp breaks the sequence. Sort the lines by time.",
+          "title": "Out-of-order times"
         },
         {
-          "title": "Chapters closer than 10 seconds",
-          "body": "Two timestamps ten seconds apart or less mean one of the chapters is too short to register. Merge the pair or push the later timestamp forward."
+          "body": "Two timestamps ten seconds apart or less mean one of the chapters is too short to register. Merge the pair or push the later timestamp forward.",
+          "title": "Chapters closer than 10 seconds"
         },
         {
-          "title": "Times past the video's length",
-          "body": "A timestamp pointing past the end of the video is a typo the eye tends to skip — check the last line against the video's actual duration."
+          "body": "A timestamp pointing past the end of the video is a typo the eye tends to skip — check the last line against the video's actual duration.",
+          "title": "Times past the video's length"
         }
-      ]
+      ],
+      "title": "Mistakes that stop chapters from showing"
     },
     {
+      "body": "Reading your own list against the rules by eye is slow, and it's easy to confirm what you meant to type rather than what you typed. The chapter checker on the homepage does the pass for you: paste your drafted lines, and it reports each line individually — flagged with the reason when it breaks a rule, left alone when it's clean. It also applies a one-click fix to the list as a whole and gives you the corrected version to copy straight back into the description. Nothing is uploaded and nothing is generated; the checker only inspects and tidies the text you paste. If you have the video's total length to hand, you can enter it, and any timestamp past that length is flagged too — the one fault the rules alone won't catch.",
       "id": "check-before-publishing",
-      "title": "Check your draft before you publish",
-      "body": "Reading your own list against five rules by eye is slow, and it's easy to confirm what you meant to type rather than what you typed. The chapter checker on the homepage does the pass for you: paste your drafted lines, and it reports each line individually — flagged with the reason when it breaks a rule, left alone when it's clean. It also applies a one-click fix to the list as a whole and gives you the corrected version to copy straight back into the description. Nothing is uploaded and nothing is generated; the checker only inspects and tidies the text you paste. If you have the video's total length to hand, you can enter it, and any timestamp past that length is flagged too — the one fault the rules alone won't catch.",
       "items": [
         {
-          "title": "The input",
-          "body": "0:30 Intro\n2:10 Setup\n2:14 Demo\n5:00 Q&A"
+          "body": "0:30 Intro\n2:10 Setup\n2:14 Demo\n5:00 Q&A",
+          "title": "The input"
         },
         {
-          "title": "What the checker reports",
-          "body": "Line 1 is flagged: the list must start at 0:00, not 0:30. Line 3 is flagged: the Setup chapter is only 4 seconds long. Lines 2 and 4 pass — the order is fine and the Q&A gap is long enough."
+          "body": "Line 1 is flagged: the list must start at 0:00, not 0:30. Line 3 is flagged: the Setup chapter is only 4 seconds long. Lines 2 and 4 pass — the order is fine and the Q&A gap is long enough.",
+          "title": "What the checker reports"
         },
         {
-          "title": "The corrected copy",
-          "body": "0:00 Intro\n2:10 Setup\n2:20 Demo\n5:00 Q&A\nThe first line is reset to 0:00 and the Demo timestamp moves forward so Setup runs ten seconds. One click copies it, ready to paste into YouTube Studio."
+          "body": "0:00 Intro\n2:10 Setup\n2:20 Demo\n5:00 Q&A\nThe first line is reset to 0:00 and the Demo timestamp moves forward so Setup runs ten seconds. One click copies it, ready to paste into YouTube Studio.",
+          "title": "The corrected copy"
         }
-      ]
+      ],
+      "title": "Check your draft before you publish"
     },
     {
+      "body": "If your list passes the checker clean and the chapter bar still isn't appearing, the text isn't the problem — the fault lies elsewhere, most often in where the list was pasted, whether the edit actually saved, or how the live video is behaving. Those causes have their own checks, laid out in order on the chapters-not-working guide.",
       "id": "if-chapters-still-dont-show",
-      "title": "If your chapters still don't show",
-      "body": "If your list passes the checker clean and the chapter bar still isn't appearing, the text isn't the problem — the fault lies elsewhere, most often in where the list was pasted, whether the edit actually saved, or how the live video is behaving. Those causes have their own checks, laid out in order on the chapters-not-working guide. And if you're unsure about the syntax itself — when to switch from MM:SS to HH:MM:SS, or how a line like 1:02:30 parses — the timestamp format page holds the complete format rules in one place.",
       "items": [
         {
-          "title": "Chapters not showing guide",
-          "body": "A checklist of everything that silences chapters when the list itself is already correct — run it top to bottom."
+          "body": "A checklist of everything that silences chapters when the list itself is already correct — run it top to bottom.",
+          "title": "Chapters not showing guide"
         },
         {
-          "title": "Timestamp format page",
-          "body": "The full format rules: accepted time forms, spacing, and the edge cases a quick guide can't cover."
+          "body": "The full format rules: accepted time forms, spacing, and the edge cases a quick guide can't cover.",
+          "title": "Timestamp format page"
         }
-      ]
+      ],
+      "title": "If your chapters still don't show"
     },
     {
+      "body": "This is an independent site, not affiliated with YouTube. The checker only checks and tidies the text you paste into it — it doesn't watch your video, read your channel, or write chapter titles for you.",
       "id": "independent",
-      "title": "An independent tool",
-      "body": "This is an independent site, not affiliated with YouTube. The checker only checks and tidies the text you paste into it — it doesn't watch your video, read your channel, or write chapter titles for you."
+      "title": "An independent tool"
     }
   ],
   "faq": [
