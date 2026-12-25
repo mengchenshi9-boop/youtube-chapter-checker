@@ -452,7 +452,14 @@ async function route(request, env, url, path, method) {
     // events so the beacon succeeds, say so, and keep nothing (202 with stored:false).
     // A later deploy with a D1 binding stores here again with no code change.
     if (!env.DB) return json({ ok: true, stored: false, reason: "database_missing" }, 202);
-    await env.DB.batch(rows.map((r) => env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)").bind(r.id, r.name, r.path, r.props, new Date().toISOString(), r.sid)));
+    try {
+      await env.DB.batch(rows.map((r) => env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)").bind(r.id, r.name, r.path, r.props, new Date().toISOString(), r.sid)));
+    } catch (e) {
+      // A bound database without this site's table (QA's isolated D1, an
+      // unmigrated environment) is the owner's D1-cap situation: accept the
+      // beacon, keep nothing, say so (202), never 500 the visitor's page.
+      return json({ ok: true, stored: false, reason: "database_missing" }, 202);
+    }
     return new Response(null, { status: 204 });
   }
   return err(404, "not_found");
