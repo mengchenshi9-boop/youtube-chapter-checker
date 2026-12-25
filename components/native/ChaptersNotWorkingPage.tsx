@@ -16,7 +16,7 @@ function Prose({ body }: { body: string }) {
   let run: string[] = [];
   let k = 0;
   const flushPara = () => { if (para.length) { out.push(<p key={`p${k++}`}>{renderCopy(para.join(" "))}</p>); para = []; } };
-  const flushRun = () => { if (run.length) { out.push(<pre key={`l${k++}`} className="cc-fixed">{run.join("\n")}</pre>); run = []; } };
+  const flushRun = () => { if (run.length) { out.push(<figure key={`l${k++}`} className="cc-example"><pre className="cc-fixed">{run.join("\n")}</pre></figure>); run = []; } };
   for (const line of lines) {
     const blank = line.trim() === "";
     if (blank) { flushRun(); flushPara(); continue; }

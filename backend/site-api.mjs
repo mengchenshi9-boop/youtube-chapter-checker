@@ -448,7 +448,10 @@ async function route(request, env, url, path, method) {
       const sid = typeof item?.sid === "string" ? item.sid.slice(0, 64) : "";
       rows.push({ id, name, path: String(item?.path || new URL(request.url).pathname).slice(0, 200), props: JSON.stringify(props), sid });
     }
-    if (!env.DB) return err(503, "database_missing");
+    // No database bound (the owner's account is at its D1 cap): accept the visit's
+    // events so the beacon succeeds, say so, and keep nothing (202 with stored:false).
+    // A later deploy with a D1 binding stores here again with no code change.
+    if (!env.DB) return json({ ok: true, stored: false, reason: "database_missing" }, 202);
     await env.DB.batch(rows.map((r) => env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)").bind(r.id, r.name, r.path, r.props, new Date().toISOString(), r.sid)));
     return new Response(null, { status: 204 });
   }

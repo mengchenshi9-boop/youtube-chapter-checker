@@ -51,7 +51,7 @@ p, li { text-wrap: pretty; line-height: 1.6; }
 .cc-tool > :last-child { margin-block-end: 0; }
 .cc-tool :is(summary, .ss-secondary, .cc-file):hover { color: var(--accent); border-color: var(--accent); }
 .cc-tool summary:focus-visible, .cc-tool .ss-secondary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-.cc-quiet { min-height: 44px; padding: 0 4px; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
+.cc-quiet { min-height: 44px; padding: var(--space-2xs, 4px) var(--space-s, 12px); border: 1px solid var(--line, color-mix(in srgb, currentColor 30%, transparent)); border-radius: 6px; background: var(--surface, transparent); color: inherit; font: inherit; text-decoration: none; cursor: pointer; }
 .cc-quiet:hover { color: var(--accent); }
 .cc-quiet:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
 .cc-quiet:active { transform: translateY(1px); }
@@ -104,6 +104,19 @@ body, button, input, textarea, select { font-family: var(--font-body); }
 .cc-corrected > .cc-fixed { margin-top: 2px; }
 .cc-reasons { grid-column: 1 / -1; margin: 4px 0 0; padding-left: 18px; font-size: 14px; }
 .cc-fixed, .cc-raw, .cc-corrected { margin: 10px 0 0; padding: 12px 14px; border-radius: var(--radius-s); background: var(--surface-alt); font: 14px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* Guide pages: a timestamp run reads as a boxed figure with one measure; card prose keeps a readable line length */
+.cc-example { margin: 12px 0 0; }
+.cc-example .cc-fixed { margin: 0; max-width: 78ch; }
+.ss-card p { max-width: 72ch; }
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+.faq-figure { margin: 0; max-width: 44ch; }
+.faq-figure figcaption { font-size: 14px; color: var(--muted); line-height: 1.6; margin-top: 10px; }
+table.contact-include { inline-size: 100%; border-collapse: collapse; font-size: 15px; }
+table.contact-include caption { text-align: start; font-weight: 700; padding-block: 4px; }
+table.contact-include :is(th, td) { text-align: start; vertical-align: top; padding: 8px 10px; border-block-end: 1px solid var(--line); }
+table.contact-include tbody th { font-weight: 700; white-space: nowrap; }
 
 /* Contact form */
 .contact-fields { display: grid; gap: 16px; text-align: left; }

@@ -123,7 +123,7 @@ export default function ChapterChecker({ t, id = "chapter-tool" }: Props) {
             }}
           />
         </label>
-        <button type="button" className="cc-quiet" data-shipsite-example data-demo-sample onClick={() => changeLines(EXAMPLE)}>{t.exampleButton}</button>
+        <button type="button" className="cc-quiet" data-shipsite-example data-demo-sample onClick={() => { setLines(EXAMPLE); setDurationText("90"); setFileError(""); setRun((n) => n + 1); }}>{t.exampleButton}</button>
         <button type="button" className="cc-quiet" onClick={() => { setLines(""); setDurationText(""); setRun(0); setFileError(""); }}>{t.clearButton}</button>
         {fileError ? <span className="cc-error" role="alert">{fileError}</span> : null}
       </div>

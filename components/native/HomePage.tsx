@@ -68,7 +68,12 @@ export default function HomePage({ route, content, config }: PageProps) {
         {/* The page ends on the closing section: its action leads back to the tool. */}
         {sections.slice(0, last).map((s) => <Block key={s.id} s={s} last={false} t={t} />)}
         {content.faq && content.faq.length ? (
-          <Section id="faq" title={t.faqTitle}><Faq items={content.faq} /></Section>
+          <Section id="faq" title={t.faqTitle} aside={
+            <figure className="faq-figure">
+              <div className="chapter-bar" aria-hidden="true"><span className="ok" style={{ width: "33%" }} /><span className="ok" style={{ width: "28%" }} /><span className="ok" style={{ width: "39%" }} /></div>
+              <figcaption>00:00 Intro, 00:30 Demo, 01:20 Recap on a 90-second video: the checker reads each chapter's length from the next timestamp or the video's total length, so every line gets a verdict.</figcaption>
+            </figure>
+          }><Faq items={content.faq} /></Section>
         ) : null}
         <Block key={sections[last].id} s={sections[last]} last t={t} />
       </main>
