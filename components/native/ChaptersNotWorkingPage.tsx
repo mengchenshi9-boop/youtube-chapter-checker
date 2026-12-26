@@ -55,7 +55,7 @@ export default function ChaptersNotWorkingPage({ route, content, config }: PageP
             ) : null}
           </Section>
         ))}
-        <p className="ss-read-next">Read next: <a href="/how-to-add-chapters-to-youtube/">How to Add Chapters to a YouTube Video</a> — the full publish workflow, from the first timestamp to the published description.</p>
+        <p className="ss-read-next">Read next: <a href="/how-to-add-chapters-to-youtube/">How to Add Chapters to a YouTube Video</a> — the full publish workflow, from the first timestamp to the published description. Or <a href="/how-to-replace-automatic-youtube-chapters/">How to Replace Automatic YouTube Chapters</a> — when the chapters you see are YouTube's own and you want your list in their place.</p>
         {content.faq?.length ? <Section id="faq" title={t.faqTitle}><Faq items={content.faq} /></Section> : null}
       </main>
       <SiteFooter route={route} config={config} />

@@ -243,6 +243,17 @@
       "navLabel": "Add Chapters Guide",
       "lastModified": "2026-12-25",
       "canonical": "/how-to-add-chapters-to-youtube/"
+    },
+    {
+      "path": "/how-to-replace-automatic-youtube-chapters/",
+      "contentKey": "how-to-replace-automatic-youtube-chapters",
+      "role": "guide",
+      "title": "How to Replace Automatic YouTube Chapters (Writer's Guide)",
+      "description": "Chapters show but the description has no timestamp lines? Learn how to override automatic YouTube chapters and check your own list before you save it.",
+      "index": true,
+      "navLabel": "Replace Auto Chapters",
+      "lastModified": "2026-12-26",
+      "canonical": "/how-to-replace-automatic-youtube-chapters/"
     }
   ],
   "nav": [
@@ -269,6 +280,10 @@
     {
       "label": "Add Chapters Guide",
       "href": "/how-to-add-chapters-to-youtube/"
+    },
+    {
+      "label": "Replace Auto Chapters",
+      "href": "/how-to-replace-automatic-youtube-chapters/"
     }
   ],
   "navGroups": [],

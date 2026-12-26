@@ -16,7 +16,7 @@
   ],
   "sections": [
     {
-      "body": "A chapter is a named section of your video. Viewers see the names as they scrub along the progress bar, and can jump straight to a segment by clicking it. Chapters are not a separate editor or a per-video setting: they come entirely from text you type. The text is a short block of lines, one per chapter, each line made of a timestamp and a title — 0:00 Intro, 2:00 Setup, and so on. That block lives in the video's description, which you edit through YouTube Studio. A pinned comment or a community post does not count; the list has to be in the description itself.",
+      "body": "A chapter is a named section of your video. Viewers see the names as they scrub along the progress bar, and can jump straight to a segment by clicking it. Chapters are not a separate editor or a per-video setting: they come entirely from text you type. The text is a short block of lines, one per chapter, each line made of a timestamp and a title — 0:00 Intro, 2:00 Setup, and so on. That block lives in the video's description, which you edit through YouTube Studio. A pinned comment or a community post does not count; the list has to be in the description itself. If chapters already show on your video while the description holds no timestamp lines, those are YouTube's automatic chapters — publishing your own list, as this guide does, replaces them; see [how to replace automatic YouTube chapters](/how-to-replace-automatic-youtube-chapters/) for identifying the source first.",
       "id": "what-chapters-are",
       "title": "What chapters are, and where the lines live"
     },

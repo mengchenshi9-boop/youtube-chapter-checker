@@ -64,6 +64,7 @@ export default function HowToAddChaptersPage({ route, content, config }: PagePro
             ) : null}
           </Section>
         ))}
+        <p className="ss-read-next">Read next: <a href="/how-to-replace-automatic-youtube-chapters/">How to Replace Automatic YouTube Chapters</a> — when the description was empty and the chapters you saw were YouTube's own.</p>
         {content.faq?.length ? <Section id="faq" title={t.faqTitle}><Faq items={content.faq} /></Section> : null}
       </main>
       <SiteFooter route={route} config={config} />

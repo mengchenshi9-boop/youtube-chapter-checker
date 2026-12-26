@@ -18,7 +18,7 @@
     {
       "id": "usual-causes",
       "title": "The usual causes, in the order to check them",
-      "body": "Start at the top and stop when you find the fault. Each check below assumes the ones above it passed, so a fix at step one can save you from inspecting every line by hand.",
+      "body": "Start at the top and stop when you find the fault. Each check below assumes the ones above it passed, so a fix at step one can save you from inspecting every line by hand. One case this page can't fix: if your description has no timestamp lines at all, the chapters you see are YouTube's automatic ones, not a broken list of yours — that is a different task, covered in [how to replace automatic YouTube chapters](/how-to-replace-automatic-youtube-chapters/).",
       "items": [
         {
           "title": "1. The list does not start at 0:00",

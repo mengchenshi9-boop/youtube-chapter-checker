@@ -1,0 +1,68 @@
+{
+  "title": "How to Replace Automatic YouTube Chapters (Writer's Guide)",
+  "description": "Chapters show but the description has no timestamp lines? Learn how to override automatic YouTube chapters and check your own list before you save it.",
+  "h1": "How to Replace Automatic YouTube Chapters",
+  "heroText": "Chapters can appear on your video even when your description holds no timestamp lines, because YouTube can generate them from the video itself. To replace them, publish your own chapter list in the description — a valid hand-written list gives YouTube lines of yours to use instead. First, check whether you actually have automatic chapters: open the video's description in YouTube Studio and look for a timestamp list starting at 0:00. An empty description alone is not proof, but if no such list exists and chapters still show, you are looking at YouTube's own. One honest note before you start: this guide checks and formats the text you write — it does not fabricate automatic chapters, and no page can promise exactly what YouTube chooses to display on the watch page.",
+  "ctas": [
+    {
+      "label": "Check my replacement list",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "How to add chapters, step by step",
+      "href": "/how-to-add-chapters-to-youtube/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "why-chapters-without-timestamps",
+      "title": "Why you see chapters when your description has no timestamp lines",
+      "body": "The quickest explanation for \"youtube chapters not in description\": YouTube does not need your list to show chapters. For many videos it can derive section points from the video itself, and when it does, the player shows markers and labels that no line of your description produced. So if you never wrote a chapter list, the chapters you see are not something your description failed to do — they arrived without one.\n\nHow to tell the source before touching anything: open the video in YouTube Studio and read the description. If it contains no timestamp list starting at 0:00, and the player still shows chapter markers when you hover the progress bar, those chapters are YouTube's own. If the description does contain such a list, the chapters come from your text, and any change you want is a change to that text — no replacement needed. Making this one check first saves you from editing a description that was never the source in the first place."
+    },
+    {
+      "id": "keep-turn-off-or-own",
+      "title": "Keep automatic chapters, turn them off, or use your own?",
+      "body": "Not every video needs replacing. Choose one of three paths before you write a single line:",
+      "items": [
+        {
+          "title": "Keep them",
+          "body": "If the automatic sections land where your viewers actually need them — the intro is the intro, the demo is the demo — there is nothing to fix. Leave the description alone and your work is done."
+        },
+        {
+          "title": "Turn them off",
+          "body": "If the sections are wrong in a way no list would solve, or you simply prefer a clean progress bar, switch automatic chapters off for that video in its advanced settings in YouTube Studio. You write nothing, and the generated markers disappear."
+        },
+        {
+          "title": "Use your own",
+          "body": "This is the override most writers want: to replace automatic YouTube chapters with your own, publish a valid chapter list in the description. When YouTube finds hand-written lines that satisfy its rules, it uses your list in place of the generated one. That is the whole mechanism — you are not fighting YouTube, you are giving it better lines to read."
+        }
+      ]
+    },
+    {
+      "id": "worked-replacement",
+      "title": "A worked replacement: from playback notes to a chapter list",
+      "body": "Say you recorded a twelve-minute interview and your notes from the session look like this:\n\n- 0:00 intro banter\n- around 1 min — guest joins\n- roughly 4:30 the main question\n- 9-ish — listener questions\n- end — outro and links\n\nThat is a real chapter list waiting to happen, but the times are vague and the order is loose. To turn playback notes into a list YouTube will read over its automatic chapters, tidy each line into MM:SS or HH:MM:SS, and give it a short label. Here is the finished version of the notes above:\n\n0:00 Intro\n1:10 Guest joins\n4:30 The main question\n9:45 Listener questions\n11:50 Outro and links\n\nNow check it against the rules a replacement list must satisfy — this is the full set, and it is the same set the [adding guide](/how-to-add-chapters-to-youtube/) walks through line by line: the first timestamp starts at 0:00, there are at least three chapters, every timestamp comes after the one before it, and each chapter runs at least 10 seconds. Our list starts at 0:00 and has five lines, so the first two rules pass at a glance. For the gaps, read each chapter against its neighbour: 70 seconds, 200, 315, and 125 — all comfortably over the minimum, and in ascending order, so nothing is flagged. When a valid list like this sits in the description, YouTube has hand-written lines to use instead of generating its own — that is the official replacement logic, and the advanced settings toggle from the section above is the setting that governs it when no such list exists.\n\nTwo habits from this example carry over to any video. First, resolve your vague notes to exact times by replaying the moments — \"around 1 min\" becomes 1:10 only by checking. Second, resist adding a chapter for every beat; five well-placed sections on a twelve-minute video serve a viewer better than fifteen micro-sections that skirt the ten-second minimum."
+    },
+    {
+      "id": "check-before-saving",
+      "title": "Check your list before saving it",
+      "body": "Hand your finished list to the [chapter checker](/) on the homepage before it goes anywhere near YouTube Studio. Paste the lines exactly as written, enter the video's total duration, and the checker verifies each adjacent pair — the same gap check you just saw done by eye — and reports whether the last chapter leaves a sensible remainder of the video. Entering the duration is worth the extra field: a timestamp past the end of your video is a typo the rules alone would never catch, and it is the kind of slip tired playback notes produce most often.\n\nThe check runs in your browser on the text you pasted. If any line fails, you get the reason next to it and a corrected version to copy with one click; if it passes, copy the list and you are ready to save."
+    },
+    {
+      "id": "verify-on-watch-page",
+      "title": "What to verify on the watch page",
+      "body": "After saving the description in YouTube Studio, open or refresh the watch page and hover the progress bar. Your labels should now name the sections instead of the generated ones. Give YouTube a moment to re-read the description before you conclude anything — a just-saved edit does not always appear on the first refresh.\n\nThis is also where honesty about limits matters. The checker verified your text: the right start, the order, the gaps, the sensible ending. It did not watch your video, and it cannot see what YouTube's systems decide to display. If your list is clean and the markers still misbehave, the fault lies outside the text, and the checks in [why YouTube chapters are not working](/youtube-chapters-not-working/) — where the list was pasted, whether the edit truly saved — are the ones left to make. No guide, this one included, can guarantee a display outcome; it can only make sure the lines you publish give YouTube every reason to use them."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Will the checker pick the chapter moments for me?",
+      "answer": "No. The tool checks and tidies the text you paste — it does not watch the video or generate chapter points. Choosing where the sections fall is the part only you can do; the worked example above shows what that step looks like when it goes from notes to a finished list."
+    },
+    {
+      "question": "Can I replace automatic chapters on a video that is already published?",
+      "answer": "Yes. Edit the description in YouTube Studio, paste your checked list, and save. The same list that works before publishing works after — nothing about the video being live changes what the lines need to satisfy."
+    }
+  ]
+}

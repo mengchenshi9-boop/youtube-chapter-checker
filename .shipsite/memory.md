@@ -14,6 +14,7 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
+- 2026-12-26 · Pricing cards must never read "Coming soon": each paid card carries the reason instead — "Not purchasable yet — checkout opens when payments connect" (free-first launch, payments/sign-in not connected); the buy strings ( — why: Owner request orq_r7fgz0j1dk/orq_r7zg6ehh10 (2026-12): stale "Coming soon" badges made paid plans read as unavailable; cards must state why checkout is closed, and the intro string must track TIERS+INTRO so it never drifts when payments turn on. (from run_0be93323-ca8)
 - 2026-12-22 · Chapter Checker: a text with no line that reads as a time and a title (e.g. plain prose) is a finished check ("result" state, message names it), not an error; only 1–2 readable timestamps are the "error" state. — why: QA's real-use step feeds a short story and judged the error state a tool failure; the verdict is the honest answer for that input. (from run_691ea278-1d1)
 
 ## Open issues
