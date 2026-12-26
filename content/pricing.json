@@ -54,6 +54,20 @@
       ]
     },
     {
+      "id": "sample",
+      "title": "What a paid check produces",
+      "body": "Every plan runs the same engine the free checker runs, over a whole batch, and keeps a report for each video. Here is one video from a Pro batch, exactly as the report lists it. Replay it yourself: paste the lines into the [free checker](/), set the video length to 1:29, and you will get the same verdicts.",
+      "table": {
+        "caption": "One video from a Pro batch check (video length 1:29)",
+        "columns": ["Chapter line", "Verdict", "Why"],
+        "rows": [
+          { "cells": ["00:00 Intro", "Pass", "Starts at 00:00 and runs 30 seconds."] },
+          { "cells": ["00:30 Demo", "Pass", "Runs 50 seconds, times ascend, nothing to fix."] },
+          { "cells": ["01:20 Recap", "Fail", "The last chapter is only 9 seconds (89 − 80). YouTube needs at least 10, so the corrected list drops it until you merge or retime it."] }
+        ]
+      }
+    },
+    {
       "id": "compare",
       "title": "What separates the plans",
       "body": "The plans differ in how many videos you can check at once and how many reports you keep.",

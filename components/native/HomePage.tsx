@@ -2,6 +2,7 @@ import { HeroTool, Section, Closing, Cards, Faq } from "../Layout";
 import { SiteHeader, SiteFooter, type PageProps } from "../site/SiteChrome";
 import { renderCopy } from "@/lib/copy";
 import ChapterChecker from "./ChapterChecker";
+import { FeedbackInvite } from "../site/FeedbackInvite";
 import { uiStringsFor } from "../../lib/ui-strings";
 
 type Item = { title: string; body: string };
@@ -74,6 +75,7 @@ export default function HomePage({ route, content, config }: PageProps) {
     <>
       <a className="ss-skip" href="#chapter-checker">{t.skipLink}</a>
       <SiteHeader route={route} config={config} />
+      <FeedbackInvite language={config.language} />
       <main id="main">
         <HeroTool title={content.h1} id="chapter-checker" className="home-hero">
           <p>{renderCopy(content.heroText)}</p>

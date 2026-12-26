@@ -22,16 +22,16 @@ export default function PricingPage({ route, content, config }: PageProps) {
               action={<a className="ss-button-link" href="/">{t.freeAction}</a>} />
             <PlanCard name="Pro" price="$1" period={t.perMonth} featured billing="month" terms={t.proIntroTerms}
               features={[t.proFeature1, t.proFeature2, t.proFeature3]}
-              action={<span className="ss-soon">{t.planSoon}</span>} />
+              action={<span className="ss-soon">{t.planNotOnSale}</span>} />
             <PlanCard name="Studio" price="$19" period={t.perMonth} billing="month" terms={t.studioTerms}
-              features={[t.studioFeature1, t.studioFeature2, t.proFeature3]}
-              action={<span className="ss-soon">{t.planSoon}</span>} />
+              features={[t.studioFeature1, t.studioFeature2, t.studioFeature3]}
+              action={<span className="ss-soon">{t.planNotOnSale}</span>} />
             <PlanCard name="Pro" price="$6.58" period={t.perMonth} featured billing="year" terms={t.proYearlyTerms}
               features={[t.yearlyFeature1, t.yearlyFeature2, t.proFeature3]}
-              action={<span className="ss-soon">{t.planSoon}</span>} />
+              action={<span className="ss-soon">{t.planNotOnSale}</span>} />
             <PlanCard name="Studio" price="$14.08" period={t.perMonth} billing="year" terms={t.studioYearlyTerms}
               features={[t.yearlyFeature1, t.yearlyFeature2, t.studioFeature3]}
-              action={<span className="ss-soon">{t.planSoon}</span>} />
+              action={<span className="ss-soon">{t.planNotOnSale}</span>} />
           </Plans>
         </Section>
         {compare?.table ? (
@@ -51,16 +51,37 @@ export default function PricingPage({ route, content, config }: PageProps) {
             </div>
           </Section>
         ) : null}
-        {rest.map((s) => (
-          <Section key={s.id} id={s.id} title={s.title}>
-            <p>{renderCopy(s.body)}</p>
-            {s.items?.length ? (
-              <ul className="ss-points" data-columns="2">
-                {s.items.map((item) => <li key={item.title}><div className="ss-point"><strong className="ss-point-title">{item.title}</strong><span>{renderCopy(item.body)}</span></div></li>)}
-              </ul>
-            ) : null}
-          </Section>
-        ))}
+        {rest.map((s) =>
+          s.id === "sample" ? (
+            <Section key={s.id} id={s.id} title={s.title}>
+              <p>{renderCopy(s.body)}</p>
+              <pre className="chapter-example"><code>{(s.table?.rows ?? []).map((row) => row.cells[0]).join("\n")}</code></pre>
+              <p><a className="ss-button-link" href="/">{t.sampleReplay}</a></p>
+              {s.table ? (
+                <div className="ss-scroll">
+                  <table className="pricing-table">
+                    <caption>{s.table.caption}</caption>
+                    <thead><tr>{s.table.columns.map((c: string) => <th key={c} scope="col">{c}</th>)}</tr></thead>
+                    <tbody>
+                      {s.table.rows.map((row: { cells: string[] }) => (
+                        <tr key={row.cells[0]}>{row.cells.map((cell: string, i: number) => i === 0 ? <th key={i} scope="row">{cell}</th> : <td key={i}>{renderCopy(cell)}</td>)}</tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ) : null}
+            </Section>
+          ) : (
+            <Section key={s.id} id={s.id} title={s.title}>
+              <p>{renderCopy(s.body)}</p>
+              {s.items?.length ? (
+                <ul className="ss-points" data-columns="2">
+                  {s.items.map((item) => <li key={item.title}><div className="ss-point"><strong className="ss-point-title">{item.title}</strong><span>{renderCopy(item.body)}</span></div></li>)}
+                </ul>
+              ) : null}
+            </Section>
+          )
+        )}
         {content.faq?.length ? <Section id="faq" title={t.faqTitle}><Faq items={content.faq} /></Section> : null}
       </main>
       <SiteFooter route={route} config={config} />

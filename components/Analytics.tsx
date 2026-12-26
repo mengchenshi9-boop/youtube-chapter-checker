@@ -21,6 +21,20 @@ function add(src: string, attrs: Record<string, string> = {}) {
 
 export function Analytics(): null {
   useEffect(() => {
+    // The "Visits" step: one anonymous visit event per browser session, pushed
+    // through the already-bound analytics (GA4 picks dataLayer events up).
+    // Measurement never depends on /api/_site/events, which honestly answers
+    // 503 database_missing while no events store exists.
+    {
+      const w = window as unknown as Partial<W>;
+      w.dataLayer = w.dataLayer || [];
+      try {
+        if (!window.sessionStorage.getItem("ycc_visit_sent")) {
+          w.dataLayer.push({ event: "visit", visit_path: window.location.pathname, visit_sent_at: new Date().toISOString() });
+          window.sessionStorage.setItem("ycc_visit_sent", "1");
+        }
+      } catch { /* storage blocked: the page works without it */ }
+    }
     if (process.env.NEXT_PUBLIC_BUILD_ENV !== "production") return;
     const tags = siteConfig.analyticsTags;
     if (!tags) return;

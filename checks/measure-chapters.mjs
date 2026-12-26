@@ -69,4 +69,35 @@ m("no video length: last chapter reported as not checked, kept in the corrected 
 const r12 = run(clean, null);
 m("no video length, clean 5-line list: first four pass, last not checked, corrected length 5", r12.summary === "4 of 5 lines pass" && r12.verdicts.slice(0, 4).every((v) => v.ok) && !r12.verdicts[4].ok && r12.verdicts[4].reasons.includes("last unverified") && r12.verdicts[4].fixed !== null && r12.corrected.length === 5 && r12.message === "last unverified message", `${r12.summary}/corrected ${r12.corrected.length}`, "summary/chapters", "expected 4 of 5 lines pass, corrected 5, message shown");
 
+// Pricing-copy regressions: the page's money words must come from the backend
+// contract (backend/site-api.mjs TIERS + INTRO), never drift from it.
+import { readFileSync } from "node:fs";
+const read = (p) => readFileSync(new URL(p, import.meta.url), "utf8");
+const api = read("../backend/site-api.mjs");
+const copyResults = [];
+const mCopy = (name, ok, value, unit, detail) => { copyResults.push(m(name, ok, value, unit, detail)); };
+const tier = (id) => { const m2 = api.match(new RegExp(`"?${id}"?:\\s*\\{[^}]*price:\\s*(\\d+)`)); if (!m2) throw new Error(`tier ${id} not found`); return Number(m2[1]); };
+const introUsd = Number(api.match(/INTRO\s*=\s*\{[^}]*firstPeriodUsd:\s*(\d+)/)?.[1]);
+const proMonthly = tier("pro");
+const strings = read("../lib/ui-strings.ts");
+const str = (k) => strings.match(new RegExp(`\\b${k}:\\s*"([^"]*)"`))?.[1] ?? "";
+
+m("intro terms string quotes TIERS.pro + INTRO", str("proIntroTerms") === `$${introUsd} for your first month for new customers, then $${proMonthly}/mo`, str("proIntroTerms"), "text", `expected $${introUsd} first month then $${proMonthly}/mo, straight from TIERS.pro and INTRO`);
+m("Pro buy button names intro and renewal price", str("buyPro") === `Get Pro — $${introUsd} first month, then $${proMonthly}/month`, str("buyPro"), "text", `expected Get Pro — $${introUsd} first month, then $${proMonthly}/month`);
+m("yearly buttons quote TIERS yearly prices", str("buyProYearly") === `Get Pro yearly — $${tier("pro-annual")}/year` && str("buyStudioYearly") === `Get Studio yearly — $${tier("studio-annual")}/year` && str("buyStudio") === `Get Studio — $${tier("studio")}/month`, `${str("buyProYearly")} | ${str("buyStudio")} | ${str("buyStudioYearly")}`, "text", "expected $79/year, $19/month, $169/year from TIERS");
+
+const purchaseKeys = [...strings.matchAll(/^\s*(buy\w*|\w*[Tt]erms|planNotOnSale|\w*Feature\d|perMonth|checkedOn):/gm)].map((mm) => mm[1]);
+const qmark = purchaseKeys.filter((k) => str(k).includes("?"));
+m("no purchase-card string carries a ? placeholder", qmark.length === 0 && purchaseKeys.length >= 8, qmark.join(","), "keys with ?", `expected none across ${purchaseKeys.length} purchase-card strings`);
+
+const pricing = read("../components/native/PricingPage.tsx");
+m("paid cards no longer read Coming soon", !pricing.includes("planSoon") && pricing.includes("planNotOnSale") && !pricing.includes("Coming soon"), planNotOnSaleProbe(pricing), "state", "expected planNotOnSale reason text, no Coming soon badge");
+
+const analytics = read("../components/Analytics.tsx");
+m("visit event fires once per session through dataLayer", /event:\s*"visit"/.test(analytics) && analytics.includes("sessionStorage"), /event:\s*"visit"/.test(analytics) ? "present" : "absent", "source", "expected a sessionStorage-guarded anonymous visit event pushed to dataLayer");
+
+function planNotOnSaleProbe(src) {
+  return src.includes("planNotOnSale") ? "planNotOnSale" : "missing";
+}
+
 process.exit(results.every(Boolean) ? 0 : 1);
