@@ -18,9 +18,21 @@ function Block({ s, last, t }: { s: BlockContent; last: boolean; t: { checkAgain
     return (
       <Section id={s.id} title={s.title}>
         <p>{renderCopy(s.body)}</p>
-        <figure className="home-figure">
-          <img src="/images/studio-phone.png" alt="A creator filming a video with a phone on a tripod" width={1880} height={1155} loading="lazy" />
-        </figure>
+        <p>Copy these lines into the checker and edit them there. Demo starts at 1:00, or 60 seconds.</p>
+        <pre className="chapter-example"><code>{`0:00 Intro
+0:30 Setup
+1:00 Demo`}</code></pre>
+        <Cards className="home-cards">
+          <article className="ss-card ss-card-quiet">
+            <h3>69-second video</h3>
+            <p><strong>69 − 60 = 9 seconds.</strong> Demo is too short.</p>
+          </article>
+          <article className="ss-card ss-card-quiet">
+            <h3>70-second video</h3>
+            <p><strong>70 − 60 = 10 seconds.</strong> Demo meets the duration rule. That alone doesn’t guarantee YouTube will display chapters.</p>
+          </article>
+        </Cards>
+        <p>Watch the transition again. If the last section really is too short, merge it with the previous one if they belong together. Don’t move a timestamp just to reach ten seconds.</p>
         <div className="ss-scroll">
           <table className="home-rules">
             <caption>{s.table.caption}</caption>
@@ -32,6 +44,7 @@ function Block({ s, last, t }: { s: BlockContent; last: boolean; t: { checkAgain
             </tbody>
           </table>
         </div>
+        <p>Updated <time dateTime="2026-12-26">December 26, 2026</time>. YouTube Help: <a href="https://support.google.com/youtube/answer/9884579">Chapter rules and the 10-second minimum</a> · <a href="https://support.google.com/youtube/answer/12948449?hl=en">Using chapters to help viewers navigate</a> · <a href="https://support.google.com/youtube/answer/57404?hl=en">The 5,000-character description limit</a>.</p>
       </Section>
     );
   }
@@ -62,18 +75,14 @@ export default function HomePage({ route, content, config }: PageProps) {
       <a className="ss-skip" href="#chapter-checker">{t.skipLink}</a>
       <SiteHeader route={route} config={config} />
       <main id="main">
-        <HeroTool title={content.h1} id="chapter-checker" className="home-hero" intro={renderCopy(content.heroText)}>
+        <HeroTool title={content.h1} id="chapter-checker" className="home-hero">
+          <p>{renderCopy(content.heroText)}</p>
           <ChapterChecker t={t} />
         </HeroTool>
         {/* The page ends on the closing section: its action leads back to the tool. */}
         {sections.slice(0, last).map((s) => <Block key={s.id} s={s} last={false} t={t} />)}
         {content.faq && content.faq.length ? (
-          <Section id="faq" title={t.faqTitle} aside={
-            <figure className="faq-figure">
-              <div className="chapter-bar" aria-hidden="true"><span className="ok" style={{ width: "33%" }} /><span className="ok" style={{ width: "28%" }} /><span className="ok" style={{ width: "39%" }} /></div>
-              <figcaption>00:00 Intro, 00:30 Demo, 01:20 Recap on a 90-second video: the checker reads each chapter's length from the next timestamp or the video's total length, so every line gets a verdict.</figcaption>
-            </figure>
-          }><Faq items={content.faq} /></Section>
+          <Section id="faq" title={t.faqTitle}><Faq items={content.faq} /></Section>
         ) : null}
         <Block key={sections[last].id} s={sections[last]} last t={t} />
       </main>
