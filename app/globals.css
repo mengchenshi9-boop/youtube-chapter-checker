@@ -74,7 +74,7 @@ p, li { text-wrap: pretty; line-height: 1.6; }
 body, button, input, textarea, select { font-family: var(--font-body); }
 .cc-quiet, .cc-tool summary { font-size: 15px; }
 .cc-label { display: grid; gap: 6px; font-weight: 600; }
-.cc-duration { display: flex; gap: 12px; align-items: end; flex-wrap: wrap; }
+.cc-duration { background: var(--surface); color: var(--text); display: flex; gap: 12px; align-items: end; flex-wrap: wrap; }
 .cc-error, .cc-message { font-size: 14px; margin: 2px 0 0; }
 .cc-error { color: var(--danger); font-weight: 600; }
 .cc-message { color: var(--muted); }
